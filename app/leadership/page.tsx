@@ -40,7 +40,7 @@ export default function LeadershipPage() {
         </p>
       </PageHeader>
 
-      <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pt-12 md:px-10 lg:grid-cols-3">
+      <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pt-12 md:grid-cols-2 md:px-10">
         {leadership.items.map((item, i) => (
           <Reveal key={item.organization} delay={i * 100} className="h-full">
             <article className="flex h-full flex-col rounded-[12px] border border-line bg-panel p-7 sm:p-8">
@@ -163,7 +163,7 @@ export default function LeadershipPage() {
                         className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-text hover:underline"
                       >
                         View certificate
-                        <span className="sr-only"> (PDF, opens in a new tab)</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
                         <span aria-hidden="true">↗</span>
                       </a>
                     )}
@@ -180,32 +180,42 @@ export default function LeadershipPage() {
               More Certificates
             </h3>
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-              {education.moreCertificates.map((cert) => (
-                <li key={cert.title} className="border-t border-line">
-                  <a
-                    href={cert.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-4 py-4"
-                  >
-                    <span>
-                      <span className="block text-[14px] font-medium group-hover:text-accent-text">
-                        {cert.title}
-                      </span>
-                      <span className="mt-1 block text-[12px] text-muted">
-                        {cert.issuer} · {cert.date}
-                      </span>
+              {education.moreCertificates.map((cert) => {
+                const meta = [cert.issuer, cert.date].filter(Boolean).join(" · ");
+                const label = (
+                  <span>
+                    <span className="block text-[14px] font-medium group-hover:text-accent-text">
+                      {cert.title}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-[13px] font-semibold text-accent-text"
-                    >
-                      ↗
-                    </span>
-                    <span className="sr-only"> (PDF, opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
+                    {meta && (
+                      <span className="mt-1 block text-[12px] text-muted">{meta}</span>
+                    )}
+                  </span>
+                );
+                return (
+                  <li key={cert.title} className="border-t border-line">
+                    {cert.href ? (
+                      <a
+                        href={cert.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-start justify-between gap-4 py-4"
+                      >
+                        {label}
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 text-[13px] font-semibold text-accent-text"
+                        >
+                          ↗
+                        </span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <div className="py-4">{label}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </Reveal>

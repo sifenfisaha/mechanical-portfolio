@@ -11,7 +11,10 @@ export const projectsIntro = {
 };
 
 export function Work() {
-  const [feature, ...rest] = projects;
+  // One wide card plus an even number below it, so the two-column grid has
+  // no orphan; the full list is on /projects.
+  const [feature, ...others] = projects;
+  const rest = others.slice(0, 4);
 
   return (
     <section

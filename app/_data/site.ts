@@ -19,9 +19,8 @@ export const site = {
     "SUNEX LAB is the engineering portfolio of Suhayl Hashim Mohammed, a mechanical designer working in CAD, product design, automation and robotics.",
   email: "suhaylhashim@gmail.com",
   location: "Ethiopia",
-  // Put the CV PDF in /public (e.g. /public/cv/Suhayl-Hashim-Mohammed-CV.pdf)
-  // and set its path here. The "Download CV" buttons stay hidden until then.
-  cvUrl: "",
+  // The "Download CV" buttons are hidden when this is empty.
+  cvUrl: "/cv/Suhayl-Hashim-Mohammed-CV.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/suhayl-hashim",
     instagram: "https://www.instagram.com/sunexlab",
@@ -118,6 +117,7 @@ export const about = {
     { label: "Primary CAD", value: "SolidWorks · CATIA V5" },
     { label: "Certification", value: "Certified SolidWorks Professional (CSWP)" },
     { label: "Focus", value: "Mechanical design, automation & robotics" },
+    { label: "Languages", value: "English · Amharic · Arabic" },
   ],
 };
 
@@ -286,8 +286,53 @@ export const toolStrip = [
 export const experience = {
   eyebrow: "Professional Experience",
   title: ["Practical experience.", "Engineering exposure."],
-  body: "Hands-on time in automotive workshops, working on vehicle systems, mechanical components and maintenance processes.",
+  body: "Mechanical design work in industry and as a freelancer, alongside hands-on time in automotive workshops.",
   items: [
+    {
+      role: "Mechanical Design Engineer (Intern)",
+      organization: "Top Water Ethiopia",
+      period: "July 2026–Present",
+      description:
+        "On-site internship in Addis Ababa supporting mechanical design and system analysis for water infrastructure equipment.",
+      areas: [
+        "Mechanical design support",
+        "System analysis",
+        "Water infrastructure equipment",
+      ],
+      summary:
+        "Applying mechanical design and analysis skills to equipment used in water infrastructure.",
+    },
+    {
+      role: "Dala Studio Campus Ambassador",
+      organization: "Gebeya Inc.",
+      period: "April 2026–Present",
+      description:
+        "Representing Gebeya's Dala Studio program on campus, supporting student engagement and outreach initiatives.",
+      areas: [
+        "Campus representation",
+        "Student engagement",
+        "Outreach initiatives",
+      ],
+      summary:
+        "Connecting students with Gebeya's Dala Studio program through on-campus engagement and outreach.",
+    },
+    {
+      role: "Product Design & Data Analytics Specialist (Freelance)",
+      organization: "SUNEX LAB",
+      period: "December 2025–Present",
+      description:
+        "Self-employed product design work: designing and modeling mechanical assemblies in SolidWorks and sharing product design breakdowns.",
+      areas: [
+        "10+ mechanical assemblies in SolidWorks",
+        "Hydraulic systems",
+        "Motors",
+        "Consumer products",
+        "Data analytics: SQL, Python, dashboards",
+        "Product design content on LinkedIn",
+      ],
+      summary:
+        "Built a personal brand around product design breakdowns, growing to more than 11,000 followers on LinkedIn.",
+    },
     {
       role: "Mechanical Engineering Intern",
       organization: "Tamrin Motors",
@@ -350,6 +395,19 @@ export const leadership = {
       stats: [],
     },
     {
+      role: "Student Council President",
+      organization: "High School",
+      period: "High school",
+      description:
+        "Led student governance initiatives and represented peer interests to the school administration.",
+      listLabel: "Responsibilities",
+      list: [
+        "Leading student governance initiatives",
+        "Representing student interests to the administration",
+      ],
+      stats: [],
+    },
+    {
       role: "Program Organizer / Volunteer",
       organization: "AI & Computer Literacy Initiative",
       period: "10-week program",
@@ -390,8 +448,8 @@ export const education = {
     location: "Ethiopia",
     status: "In Progress",
   },
-  // Featured certifications, shown as cards. Each `href` is a PDF in
-  // /public/certificates.
+  // Featured certifications, shown as cards. Each `href` is a certificate
+  // file (PDF or image) in /public/certificates.
   certifications: [
     {
       title: "SOLIDWORKS Design Professional (CSWP)",
@@ -416,7 +474,10 @@ export const education = {
     },
     {
       title: "ALX Pathway Foundations",
-      body: "Graduate of the ALX Pathway Foundations program.",
+      body: "Graduate of the 8-month ALX Pathway Foundations program in tech-related education and career skills.",
+      issuer: "ALX",
+      date: "December 2025",
+      href: "/certificates/alx-pathway-foundations.webp",
     },
   ] as {
     title: string;
@@ -443,7 +504,17 @@ export const education = {
     { title: "Adobe Visual Design: Photoshop, Illustrator, InDesign", issuer: "O'Reilly", date: "March 2026", href: "/certificates/adobe-visual-design.pdf" },
     { title: "Photoshop CC Basics", issuer: "O'Reilly", date: "February 2026", href: "/certificates/photoshop-cc-basics.pdf" },
     { title: "Digital Marketing Analytics", issuer: "O'Reilly", date: "January 2026", href: "/certificates/digital-marketing-analytics.pdf" },
-  ],
+    { title: "ALX Data Analytics (6-month programme)", issuer: "ALX", date: "April 2026", href: "/certificates/alx-data-analytics.webp" },
+    { title: "ALX Founder Academy", issuer: "ALX", date: "May 2026", href: "/certificates/alx-founder-academy.webp" },
+    { title: "ALX Professional Foundations", issuer: "ALX", date: "December 2025", href: "/certificates/alx-professional-foundations.webp" },
+    // Listed on the CV; no certificate file supplied yet, so these have no link.
+    { title: "Microsoft Excel Professional Certificate", issuer: "Microsoft" },
+    { title: "Data & AI Literacy", issuer: "IBM" },
+    { title: "AI Literacy", issuer: "Microsoft" },
+
+    { title: "Agile Scrum Project Management" },
+    { title: "UX Design" },
+  ] as { title: string; issuer?: string; date?: string; href?: string }[],
   development: [
     "Data Engineering learning through ALX",
     "Ongoing development in mechanical design",
