@@ -35,7 +35,7 @@ export function SocialLinks() {
           rel="noopener noreferrer"
           aria-label={link.label}
           title={link.label}
-          className="grid size-9 place-items-center rounded-[6px] border border-line text-ink/80 transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+          className="grid size-9 place-items-center swap-dark rounded-[6px]"
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="currentColor">
             {link.icon}

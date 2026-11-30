@@ -6,12 +6,9 @@ import { CtaBand } from "../_components/cta-band";
 import { PageHeader } from "../_components/page-header";
 import { Reveal } from "../_components/reveal";
 import { SectionHeading } from "../_components/section-heading";
-import {
-  proficiencyLevel,
-  software,
-  type Proficiency,
-  type Software,
-} from "../_data/site";
+import Link from "next/link";
+import { ProficiencyMeter } from "../_components/proficiency-meter";
+import { software, type Proficiency, type Software } from "../_data/site";
 
 export const metadata: Metadata = {
   title: "Expertise & Software",
@@ -25,35 +22,25 @@ const levels: Proficiency[] = [
   "Currently Learning",
 ];
 
-function ProficiencyMeter({ level }: { level: Proficiency }) {
-  const filled = proficiencyLevel[level];
-  return (
-    <div className="flex items-center gap-2.5">
-      <span className="flex gap-1" aria-hidden="true">
-        {[1, 2, 3].map((n) => (
-          <span
-            key={n}
-            className={`h-1.5 w-5 rounded-full ${
-              n <= filled ? "bg-accent" : "bg-ink/12"
-            }`}
-          />
-        ))}
-      </span>
-      <span className="text-[12px] font-semibold text-ink/80">{level}</span>
-    </div>
-  );
-}
-
 function SoftwareCard({ item }: { item: Software }) {
   return (
     <article
-      className={`flex h-full flex-col rounded-[10px] border bg-panel p-7 sm:p-8 ${
+      className={`card-hover relative flex h-full flex-col rounded-[10px] border bg-panel p-7 sm:p-8 ${
         item.primary ? "border-accent/50" : "border-line"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h3 className="text-[22px] font-semibold tracking-[-0.015em]">
-          {item.name}
+        <h3 className="text-[22px] font-semibold tracking-[-0.015em] text-accent-text">
+          {item.page ? (
+            <Link
+              href={`/expertise/${item.page.slug}`}
+              className="after:absolute after:inset-0 focus-visible:outline-none"
+            >
+              {item.name}
+            </Link>
+          ) : (
+            item.name
+          )}
         </h3>
         {item.primary && (
           <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-accent-ink">
@@ -86,6 +73,12 @@ function SoftwareCard({ item }: { item: Software }) {
           </ul>
         </>
       )}
+      {item.page && (
+        <p className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[13px] font-semibold text-accent-text">
+          Certificates & work in {item.name}
+          <span aria-hidden="true">→</span>
+        </p>
+      )}
     </article>
   );
 }
@@ -98,7 +91,7 @@ function TagList({ title, items }: { title: string; items: string[] }) {
         {items.map((item) => (
           <li
             key={item}
-            className="rounded-full border border-line px-3 py-1.5 text-[13px] text-ink/85"
+            className="swap-chip rounded-full border border-line px-3 py-1.5 text-[13px] text-ink/85"
           >
             {item}
           </li>

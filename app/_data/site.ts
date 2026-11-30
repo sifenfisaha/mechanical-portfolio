@@ -176,6 +176,14 @@ export type Software = {
   primary?: boolean;
   body: string;
   capabilities?: string[];
+  /** Tools with enough material get a detail page at /expertise/<slug>. */
+  page?: {
+    slug: string;
+    /** Certificates whose title contains this text (case-insensitive). */
+    certificates: string;
+    /** Gallery images whose caption contains this text, e.g. "(SolidWorks)". */
+    gallery: string;
+  };
 };
 
 export const software = {
@@ -192,6 +200,11 @@ export const software = {
           name: "SolidWorks",
           proficiency: "Proficient",
           primary: true,
+          page: {
+            slug: "solidworks",
+            certificates: "solidworks",
+            gallery: "(SolidWorks)",
+          },
           body: "My primary mechanical design tool for developing 3D parts, assemblies, technical drawings, and mechanical product concepts.",
           capabilities: [
             "3D Part Modeling",
@@ -208,6 +221,11 @@ export const software = {
           name: "CATIA V5",
           proficiency: "Proficient",
           primary: true,
+          page: {
+            slug: "catia-v5",
+            certificates: "catia",
+            gallery: "(CATIA V5)",
+          },
           body: "A professional CAD platform used for mechanical modeling, product design, and assembly development.",
           capabilities: [
             "Part Design",
@@ -271,14 +289,20 @@ export const software = {
   ],
 };
 
-// Logo strip on the homepage; SolidWorks and CATIA V5 lead as primary tools.
-export const toolStrip = [
-  "SolidWorks",
-  "CATIA V5",
-  "Fusion 360",
-  "AutoCAD",
-  "Arduino",
-  "Siemens PLC",
+// Moving tool ticker on the homepage; SolidWorks and CATIA V5 lead as the
+// primary tools. `href` points to a detail page where one exists.
+export const toolStrip: { name: string; href?: string }[] = [
+  { name: "SolidWorks", href: "/expertise/solidworks" },
+  { name: "CATIA V5", href: "/expertise/catia-v5" },
+  { name: "3DEXPERIENCE" },
+  { name: "Fusion 360" },
+  { name: "AutoCAD" },
+  { name: "Siemens NX" },
+  { name: "ANSYS" },
+  { name: "Arduino" },
+  { name: "Siemens PLC" },
+  { name: "Python" },
+  { name: "C++" },
 ];
 
 /* ----------------------------------------------------------- Experience */
@@ -569,3 +593,21 @@ export const footerLinks = [
     ],
   },
 ];
+
+/* ------------------------------------------------------------- Helpers */
+
+/** Software that has its own detail page. */
+export function softwarePages() {
+  const items: Software[] = software.groups.flatMap(
+    (group): Software[] => group.items,
+  );
+  return items.filter(
+    (item): item is Software & { page: NonNullable<Software["page"]> } =>
+      Boolean(item.page),
+  );
+}
+
+/** Every certificate on the site, featured first. */
+export function allCertificates() {
+  return [...education.certifications, ...education.moreCertificates];
+}

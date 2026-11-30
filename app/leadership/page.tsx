@@ -43,13 +43,13 @@ export default function LeadershipPage() {
       <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pt-12 md:grid-cols-2 md:px-10">
         {leadership.items.map((item, i) => (
           <Reveal key={item.organization} delay={i * 100} className="h-full">
-            <article className="flex h-full flex-col rounded-[12px] border border-line bg-panel p-7 sm:p-8">
+            <article className="card-hover flex h-full flex-col rounded-[12px] border border-line bg-panel p-7 sm:p-8">
               {item.period && (
                 <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-text">
                   {item.period}
                 </p>
               )}
-              <h2 className="mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.015em]">
+              <h2 className="card-title mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.015em] transition-colors">
                 {item.role}
               </h2>
               <p className="mt-1.5 text-[14px] font-medium text-ink/75">
@@ -100,7 +100,7 @@ export default function LeadershipPage() {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
-            <article className="relative h-full overflow-hidden rounded-[12px] border border-line bg-panel p-7 sm:p-10">
+            <article className="card-hover relative h-full overflow-hidden rounded-[12px] border border-line bg-panel p-7 sm:p-10">
               <div className="blueprint-grid pointer-events-none absolute inset-0" />
               <div className="relative">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
@@ -125,7 +125,7 @@ export default function LeadershipPage() {
           <div className="grid gap-4">
             {education.certifications.map((cert, i) => (
               <Reveal key={cert.title} delay={100 + i * 80}>
-                <article className="flex h-full gap-5 rounded-[12px] border border-line bg-panel p-7">
+                <article className="card-hover flex h-full gap-5 rounded-[12px] border border-line bg-panel p-7">
                   <span
                     aria-hidden="true"
                     className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"
@@ -141,10 +141,10 @@ export default function LeadershipPage() {
                     </svg>
                   </span>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
                       Certification
                     </p>
-                    <h3 className="mt-1.5 text-[17px] font-semibold tracking-tight">
+                    <h3 className="card-title mt-1.5 text-[17px] font-semibold tracking-tight transition-colors">
                       {cert.title}
                     </h3>
                     <p className="mt-2 text-[13px] leading-relaxed text-muted">

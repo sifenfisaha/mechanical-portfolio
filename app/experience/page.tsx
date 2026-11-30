@@ -24,12 +24,12 @@ export default function ExperiencePage() {
           {experience.items.map((item, i) => (
             <li key={item.organization}>
               <Reveal delay={i * 80}>
-                <article className="grid gap-8 rounded-[12px] border border-line bg-panel p-7 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
+                <article className="card-hover grid gap-8 rounded-[12px] border border-line bg-panel p-7 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
                   <div>
                     <p className="inline-flex rounded-full bg-accent px-3 py-1 text-[12px] font-bold text-accent-ink">
                       {item.period}
                     </p>
-                    <h2 className="mt-5 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[32px]">
+                    <h2 className="card-title mt-5 text-[26px] transition-colors font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[32px]">
                       {item.role}
                     </h2>
                     <p className="mt-2 text-[16px] font-medium text-accent-text">
@@ -48,7 +48,7 @@ export default function ExperiencePage() {
                       {item.areas.map((area) => (
                         <li
                           key={area}
-                          className="flex items-start gap-3 rounded-[8px] border border-line bg-page/50 px-4 py-3 text-[13px] text-ink/90"
+                          className="swap-chip flex items-start gap-3 rounded-[8px] border border-line bg-page/50 px-4 py-3 text-[13px] text-ink/90"
                         >
                           <span
                             aria-hidden="true"

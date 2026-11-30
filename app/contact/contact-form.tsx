@@ -87,7 +87,7 @@ export function ContactForm({ email }: { email: string }) {
         </p>
         <button
           type="submit"
-          className="rounded-[6px] bg-accent px-6 py-3 text-[13px] font-semibold text-accent-ink transition-[filter] hover:brightness-110"
+          className="swap-yellow cursor-pointer rounded-[6px] px-6 py-3 text-[13px] font-semibold"
         >
           {contact.cta.button}
         </button>

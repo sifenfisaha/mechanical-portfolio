@@ -22,7 +22,7 @@ export function Capabilities({ showLink = true }: { showLink?: boolean }) {
 
       <Reveal className="mt-12 grid gap-px overflow-hidden rounded-[12px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {capabilities.items.map((item) => (
-            <article key={item.title} className="group h-full bg-panel p-7 transition-colors hover:bg-panel-2 sm:p-8">
+            <article key={item.title} className="tile-swap group h-full bg-panel p-7 sm:p-8">
               <p className="text-[13px] font-bold text-accent-text">
                 {item.number}
               </p>

@@ -14,7 +14,7 @@ export function ProjectCard({
   );
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-panel transition-colors hover:border-accent/60">
+    <article className="group relative flex h-full flex-col overflow-hidden card-hover rounded-[10px] border border-line bg-panel">
       <PhotoSlot
         item={project.gallery[0]}
         sizes={large ? "(min-width: 1200px) 1100px, 100vw" : "(min-width: 768px) 560px, 100vw"}
@@ -29,7 +29,7 @@ export function ProjectCard({
             {project.categories.join(" · ")}
           </span>
         </div>
-        <h3 className="mt-4 text-[19px] font-semibold tracking-tight">
+        <h3 className="card-title mt-4 text-[19px] font-semibold tracking-tight transition-colors">
           <Link
             href={`/projects/${project.slug}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -43,7 +43,9 @@ export function ProjectCard({
         <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
           <p className="text-[12px] text-ink/75">
             <span className="text-muted">Software: </span>
-            {software.join(", ")}
+            <span className="font-semibold text-accent-text">
+              {software.join(", ")}
+            </span>
           </p>
           <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-text">
             View Project

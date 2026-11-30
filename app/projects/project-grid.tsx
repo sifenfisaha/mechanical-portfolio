@@ -37,8 +37,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               aria-pressed={selected}
               className={`rounded-full border px-4 py-2 text-[12px] font-semibold transition-colors ${
                 selected
-                  ? "border-accent bg-accent text-accent-ink"
-                  : "border-line text-ink/70 hover:border-ink/30 hover:text-ink"
+                  ? "swap-yellow"
+                  : "swap-dark text-ink/70"
               }`}
             >
               {category}

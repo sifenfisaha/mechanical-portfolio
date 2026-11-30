@@ -36,7 +36,7 @@ export function Footer() {
                       {link.href.startsWith("/") ? (
                         <Link
                           href={link.href}
-                          className="text-[13px] text-muted transition-colors hover:text-ink"
+                          className="text-[13px] text-muted transition-colors hover:text-accent-text"
                         >
                           {link.label}
                         </Link>
@@ -47,7 +47,7 @@ export function Footer() {
                             target: "_blank",
                             rel: "noopener noreferrer",
                           })}
-                          className="text-[13px] text-muted transition-colors hover:text-ink"
+                          className="text-[13px] text-muted transition-colors hover:text-accent-text"
                         >
                           {link.label}
                         </a>

@@ -168,7 +168,7 @@ export function Navbar() {
                     onFocus={(e) => movePill(e.currentTarget)}
                     onBlur={resetPill}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] transition-colors duration-300 hover:text-ink ${
+                    className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] transition-colors duration-300 hover:text-accent-text ${
                       isActive(item.href) ? "text-ink" : "text-ink/60"
                     }`}
                   >
@@ -182,7 +182,7 @@ export function Navbar() {
               <ThemeToggle />
               <Link
                 href="/contact"
-                className="group hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-[filter] hover:brightness-110 sm:inline-flex"
+                className="group hidden h-10 items-center gap-1.5 whitespace-nowrap swap-yellow rounded-[10px] px-4 text-[13px] font-semibold sm:inline-flex"
               >
                 Let&apos;s Connect
                 <ArrowUpRight className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -191,7 +191,7 @@ export function Navbar() {
                 ref={burgerRef}
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="relative grid size-10 place-items-center rounded-[10px] border border-line transition-colors hover:border-ink/25 lg:hidden"
+                className="swap-dark relative grid size-10 place-items-center rounded-[10px] lg:hidden"
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
                 aria-controls="mobile-menu"
@@ -258,7 +258,7 @@ export function Navbar() {
                   style={{
                     transitionDelay: open ? `${60 + nav.length * 45}ms` : "0ms",
                   }}
-                  className={`mt-2 flex h-12 items-center justify-center gap-1.5 rounded-[10px] bg-accent text-[14px] font-semibold text-accent-ink transition-[opacity,transform,filter] duration-500 ${EASE} hover:brightness-110 ${
+                  className={`mt-2 flex h-12 items-center justify-center gap-1.5 swap-yellow rounded-[10px] text-[14px] font-semibold transition-[opacity,transform,background-color,color] duration-500 ${EASE} hover:brightness-110 ${
                     open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
                   }`}
                 >

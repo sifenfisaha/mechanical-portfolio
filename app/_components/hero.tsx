@@ -33,7 +33,7 @@ export function Hero() {
           {hero.subheadline.map((item) => (
             <li
               key={item}
-              className="rounded-full border border-line px-3 py-1 text-[12px] font-medium text-ink/80"
+              className="swap-chip rounded-full border border-line px-3 py-1 text-[12px] font-medium text-ink/80"
             >
               {item}
             </li>

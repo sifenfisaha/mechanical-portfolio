@@ -40,6 +40,8 @@
   --accent: #ffc21a;
   --accent-ink: #111111;
   --accent-text: #ffc21a;
+  /* Black used by the hover swaps; the same in both themes. */
+  --swap-black: #111111;
   color-scheme: dark;
 }
 
@@ -61,6 +63,7 @@
   --accent: #ffc21a;
   --accent-ink: #111111;
   --accent-text: #8a6300;
+  --swap-black: #111111;
   color-scheme: light;
 }
 
@@ -171,9 +174,142 @@ body {
   }
 }
 
+/* ------------------------------------------------------------------
+   Hover swaps. Yellow things turn black (with yellow text) on hover;
+   neutral and dark things turn yellow (with black text). The black is
+   the same in both themes so the swap reads the same everywhere.
+   Base looks sit in a layer so utilities can still adjust them; the hover
+   states below are unlayered so they always win over colour utilities.
+   ------------------------------------------------------------------ */
+@layer components {
+  .swap-yellow,
+  .swap-dark,
+  .swap-chip {
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  /* Yellow button -> black on hover. */
+  .swap-yellow {
+    border: 1px solid var(--accent);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Outlined / neutral button -> yellow on hover. */
+  .swap-dark {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  /* Cards ("sheets"): yellow edge and glow, lifted slightly. */
+  .card-hover {
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  /* Tiles that fill completely: panel -> yellow, text -> black. */
+  .tile-swap {
+    transition: background-color 0.25s ease;
+  }
+}
+
+.swap-yellow:hover,
+.swap-yellow:focus-visible {
+  background-color: var(--swap-black);
+  color: var(--accent);
+}
+
+.swap-dark:hover,
+.swap-dark:focus-visible,
+.swap-chip:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.card-hover:hover,
+.card-hover:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 14px 36px -16px rgb(255 194 26 / 0.45);
+  transform: translateY(-2px);
+}
+
+.card-hover:hover .card-title,
+.card-hover:focus-within .card-title {
+  color: var(--accent-text);
+}
+
+.tile-swap:hover {
+  background-color: var(--accent);
+}
+
+.tile-swap:hover :where(h3, p, span) {
+  color: var(--accent-ink);
+}
+
+/* Tool ticker on the homepage: two copies of the list slide left forever. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Without motion, show one copy of the list, wrapped and centred. */
+  .marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .marquee-track > ul:first-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+
+  .marquee-fade {
+    mask-image: none;
+  }
+
+  .card-hover:hover,
+  .card-hover:focus-within {
+    transform: none;
   }
 
   .reveal {

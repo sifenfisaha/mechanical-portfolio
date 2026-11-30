@@ -22,7 +22,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-8 rounded-[6px] bg-accent px-5 py-2.5 text-[13px] font-semibold text-accent-ink transition-[filter] hover:brightness-110"
+        className="mt-8 swap-yellow rounded-[6px] px-5 py-2.5 text-[13px] font-semibold"
       >
         Go to Homepage
       </Link>

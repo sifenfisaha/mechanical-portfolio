@@ -12,7 +12,7 @@ export function ArrowLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 text-[13px] font-semibold text-ink/85 transition-colors hover:text-ink ${className}`}
+      className={`group inline-flex items-center gap-2 text-[13px] font-semibold text-ink/85 transition-colors hover:text-accent-text ${className}`}
     >
       {children}
       <svg

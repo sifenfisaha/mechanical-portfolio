@@ -74,7 +74,7 @@ export default async function ProjectPage({
       <section className="mx-auto max-w-[1200px] px-5 pt-12 md:px-10 md:pt-16">
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-ink"
+          className="group inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-accent-text"
         >
           <svg
             viewBox="0 0 16 16"
@@ -187,7 +187,7 @@ export default async function ProjectPage({
             {project.tools.map((tool) => (
               <li
                 key={tool}
-                className="rounded-full border border-line bg-panel px-3.5 py-2 text-[13px] font-medium"
+                className="swap-chip rounded-full border border-accent/50 bg-panel px-3.5 py-2 text-[13px] font-semibold text-accent-text"
               >
                 {tool}
               </li>
@@ -271,7 +271,7 @@ export default async function ProjectPage({
         <Reveal>
           <Link
             href={`/projects/${next.slug}`}
-            className="group flex items-center justify-between gap-6 rounded-[10px] border border-line bg-panel px-6 py-7 transition-colors hover:border-accent/60 sm:px-8"
+            className="group flex items-center justify-between gap-6 card-hover rounded-[10px] border border-line bg-panel px-6 py-7 sm:px-8"
           >
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">

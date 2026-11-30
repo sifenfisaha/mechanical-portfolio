@@ -36,7 +36,7 @@ export function Vision() {
               {vision.interests.map((interest) => (
                 <li
                   key={interest}
-                  className="rounded-full border border-line bg-page/60 px-3.5 py-2 text-[13px] font-medium text-ink/90"
+                  className="swap-chip rounded-full border border-line bg-page/60 px-3.5 py-2 text-[13px] font-medium text-ink/90"
                 >
                   {interest}
                 </li>
