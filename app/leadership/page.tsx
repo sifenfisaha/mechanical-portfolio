@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "../_components/cta-band";
 import { PageHeader } from "../_components/page-header";
+import { CertificateLink } from "../_components/certificate-viewer";
 import { Reveal } from "../_components/reveal";
 import { SectionHeading } from "../_components/section-heading";
 import { education, leadership } from "../_data/site";
@@ -98,9 +99,9 @@ export default function LeadershipPage() {
           <SectionHeading eyebrow={education.eyebrow} title={education.title} />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mt-12 grid gap-4">
           <Reveal>
-            <article className="card-hover relative h-full overflow-hidden rounded-[12px] border border-line bg-panel p-7 sm:p-10">
+            <article className="card-hover relative overflow-hidden rounded-[12px] border border-line bg-panel p-7 sm:p-10">
               <div className="blueprint-grid pointer-events-none absolute inset-0" />
               <div className="relative">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
@@ -122,9 +123,9 @@ export default function LeadershipPage() {
             </article>
           </Reveal>
 
-          <div className="grid gap-4">
+          <div className="grid gap-4 md:grid-cols-2">
             {education.certifications.map((cert, i) => (
-              <Reveal key={cert.title} delay={100 + i * 80}>
+              <Reveal key={cert.title} delay={100 + i * 80} className="h-full">
                 <article className="card-hover flex h-full gap-5 rounded-[12px] border border-line bg-panel p-7">
                   <span
                     aria-hidden="true"
@@ -156,16 +157,14 @@ export default function LeadershipPage() {
                       </p>
                     )}
                     {cert.href && (
-                      <a
+                      <CertificateLink
                         href={cert.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        title={cert.title}
                         className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-text hover:underline"
                       >
                         View certificate
-                        <span className="sr-only"> (opens in a new tab)</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                        <span aria-hidden="true">→</span>
+                      </CertificateLink>
                     )}
                   </div>
                 </article>
@@ -195,10 +194,9 @@ export default function LeadershipPage() {
                 return (
                   <li key={cert.title} className="border-t border-line">
                     {cert.href ? (
-                      <a
+                      <CertificateLink
                         href={cert.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        title={cert.title}
                         className="group flex items-start justify-between gap-4 py-4"
                       >
                         {label}
@@ -206,10 +204,9 @@ export default function LeadershipPage() {
                           aria-hidden="true"
                           className="shrink-0 text-[13px] font-semibold text-accent-text"
                         >
-                          ↗
+                          →
                         </span>
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
+                      </CertificateLink>
                     ) : (
                       <div className="py-4">{label}</div>
                     )}

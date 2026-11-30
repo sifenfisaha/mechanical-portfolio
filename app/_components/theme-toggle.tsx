@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore, type MouseEvent } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 
 type Theme = "light" | "dark";
 
@@ -18,7 +18,7 @@ function subscribe(onChange: () => void) {
 }
 
 function getTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function applyTheme(theme: Theme) {
@@ -26,21 +26,8 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "dark");
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
   const next: Theme = theme === "dark" ? "light" : "dark";
-
-  // The system setting always wins when it changes, replacing any manual pick.
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: light)");
-    const onChange = () => {
-      try {
-        sessionStorage.removeItem(STORAGE_KEY);
-      } catch {}
-      applyTheme(media.matches ? "light" : "dark");
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
 
   function toggle(event: MouseEvent<HTMLButtonElement>) {
     const commit = () => {

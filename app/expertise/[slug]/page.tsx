@@ -5,6 +5,7 @@ import { CtaBand } from "../../_components/cta-band";
 import { PhotoSlot } from "../../_components/photo-slot";
 import { ProficiencyMeter } from "../../_components/proficiency-meter";
 import { ProjectCard } from "../../_components/project-card";
+import { CertificateLink } from "../../_components/certificate-viewer";
 import { Reveal } from "../../_components/reveal";
 import { SectionHeading } from "../../_components/section-heading";
 import { projects } from "../../_data/projects";
@@ -62,7 +63,7 @@ export default async function SoftwarePage({
       <section className="mx-auto max-w-[1200px] px-5 pt-12 md:px-10 md:pt-16">
         <Link
           href="/expertise#software"
-          className="group inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-accent-text"
+          className="swap-dark group inline-flex items-center gap-2 rounded-[6px] px-4 py-2 text-[13px] font-semibold"
         >
           <svg
             viewBox="0 0 16 16"
@@ -145,7 +146,7 @@ export default async function SoftwarePage({
             />
             <Link
               href="/leadership#education"
-              className="text-[13px] font-semibold text-ink/85 transition-colors hover:text-accent-text"
+              className="swap-dark inline-flex items-center rounded-[6px] px-4 py-2.5 text-[13px] font-semibold"
             >
               All certifications →
             </Link>
@@ -178,16 +179,14 @@ export default async function SoftwarePage({
                       </p>
                     )}
                     {cert.href && (
-                      <a
+                      <CertificateLink
                         href={cert.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        title={cert.title}
                         className="mt-2 inline-flex items-center gap-1 text-[13px] font-semibold text-accent-text hover:underline"
                       >
                         View certificate
-                        <span className="sr-only"> (opens in a new tab)</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                        <span aria-hidden="true">→</span>
+                      </CertificateLink>
                     )}
                   </div>
                 </li>

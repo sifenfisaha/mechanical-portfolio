@@ -67,10 +67,6 @@ export function Footer() {
           <SocialLinks />
         </div>
 
-        <p className="mt-6 text-[11px] leading-relaxed text-muted/70">
-          Decorative line illustrations adapted from public-domain U.S. patent
-          drawings and L&apos;Aérophile (1936) technical plates.
-        </p>
       </div>
     </footer>
   );

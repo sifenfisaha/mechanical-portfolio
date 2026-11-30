@@ -43,11 +43,11 @@ export default function ContactPage() {
       </PageHeader>
 
       <section className="mx-auto grid max-w-[1200px] gap-4 px-5 pt-12 md:grid-cols-[1.5fr_1fr] md:px-10">
-        <Reveal>
+        <Reveal className="h-full">
           <ContactForm email={site.email} />
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal delay={100} className="h-full">
           <aside className="relative flex h-full flex-col overflow-hidden rounded-[10px] border border-line bg-panel p-7 sm:p-9">
             <span
               aria-hidden="true"

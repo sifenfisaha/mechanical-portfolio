@@ -36,7 +36,7 @@ export default function AboutPage() {
         </div>
       </PageHeader>
 
-      <section className="mx-auto grid max-w-[1200px] gap-12 px-5 pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 md:px-10 md:pt-20">
+      <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 pt-16 md:grid-cols-2 md:gap-14 md:px-10 md:pt-20">
         <Reveal>
           <p className="text-[20px] font-medium leading-[1.5] tracking-[-0.01em] text-ink sm:text-[22px]">
             {lead}
@@ -48,25 +48,27 @@ export default function AboutPage() {
           ))}
         </Reveal>
 
-        <Reveal delay={100} className="md:sticky md:top-24 md:self-start">
-          <dl className="divide-y divide-line rounded-[10px] border border-line bg-panel">
-            {about.facts.map((fact) => (
-              <div key={fact.label} className="px-6 py-5">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {fact.label}
-                </dt>
-                <dd className="mt-1.5 text-[14px] font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+        <Reveal delay={100}>
+          <figure className="overflow-hidden rounded-[12px] border border-line bg-panel">
+            <Image
+              src={portrait}
+              alt={`Portrait of ${site.owner}`}
+              placeholder="blur"
+              sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+              className="aspect-[4/5] h-auto w-full object-cover object-[70%_top]"
+            />
+            <figcaption className="border-t border-line px-6 py-4 text-[12px] text-muted">
+              {site.owner} · {site.role}
+            </figcaption>
+          </figure>
         </Reveal>
       </section>
 
-      <section className="mx-auto grid max-w-[1200px] items-center gap-6 px-5 pt-24 md:grid-cols-[1fr_1.15fr] md:gap-4 md:px-10 md:pt-32">
-        <Reveal>
-          <div className="rounded-[10px] border border-line bg-panel p-7 sm:p-10">
+      <section className="mx-auto grid max-w-[1200px] items-stretch gap-6 px-5 pt-24 md:grid-cols-2 md:px-10 md:pt-32">
+        <Reveal className="h-full">
+          <div className="flex h-full flex-col rounded-[10px] border border-line bg-panel p-7 sm:p-10">
             <Eyebrow>My Engineering Philosophy</Eyebrow>
-            <ol className="mt-8 space-y-5">
+            <ol className="mt-8 flex flex-1 flex-col justify-between gap-5">
               {about.philosophy.map((line, i) => (
                 <li key={line} className="flex items-baseline gap-5">
                   <span className="w-8 shrink-0 text-[14px] font-bold text-accent-text">
@@ -81,19 +83,20 @@ export default function AboutPage() {
           </div>
         </Reveal>
 
-        <Reveal delay={100}>
-          <figure className="overflow-hidden rounded-[12px] border border-line bg-panel">
-            <Image
-              src={portrait}
-              alt={`Portrait of ${site.owner}`}
-              placeholder="blur"
-              sizes="(min-width: 1200px) 620px, (min-width: 768px) 52vw, 100vw"
-              className="aspect-[5/4] h-auto w-full object-cover object-top"
-            />
-            <figcaption className="border-t border-line px-6 py-4 text-[12px] text-muted">
-              {site.owner} · {site.role}
-            </figcaption>
-          </figure>
+        <Reveal delay={100} className="h-full">
+          <div className="flex h-full flex-col rounded-[10px] border border-line bg-panel p-7 sm:p-10">
+            <Eyebrow>Personal Details</Eyebrow>
+            <dl className="mt-8 flex flex-1 flex-col justify-between divide-y divide-line">
+              {about.facts.map((fact) => (
+                <div key={fact.label} className="py-4 first:pt-0 last:pb-0">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1.5 text-[15px] font-medium">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Reveal>
       </section>
 

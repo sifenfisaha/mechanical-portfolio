@@ -74,7 +74,7 @@ export default async function ProjectPage({
       <section className="mx-auto max-w-[1200px] px-5 pt-12 md:px-10 md:pt-16">
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-accent-text"
+          className="swap-dark group inline-flex items-center gap-2 rounded-[6px] px-4 py-2 text-[13px] font-semibold"
         >
           <svg
             viewBox="0 0 16 16"

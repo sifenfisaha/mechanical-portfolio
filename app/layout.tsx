@@ -38,15 +38,15 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs before first paint. Every visit starts from the system setting; a
-// choice made with the toggle only lasts for the current tab session.
-const themeScript = `(function(){try{var t=null;try{t=sessionStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+// Runs before first paint. Every visit starts in the light theme; a choice
+// made with the toggle only lasts for the current tab session.
+const themeScript = `(function(){try{var t=null;try{t=sessionStorage.getItem("theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       className={`${manrope.variable} antialiased`}
       suppressHydrationWarning
     >

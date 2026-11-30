@@ -47,7 +47,7 @@ export function ProjectCard({
               {software.join(", ")}
             </span>
           </p>
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent-text">
+          <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-line px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
             View Project
             <svg
               viewBox="0 0 16 16"
