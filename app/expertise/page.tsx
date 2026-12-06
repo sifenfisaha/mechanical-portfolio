@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import roboticArm from "@/public/images/sunex/robotic-arm-exploded.webp";
+import sunexStudio from "@/public/images/sunex/sunex-lab-studio.webp";
 import { CapabilityCards } from "../_components/capabilities";
 import { CtaBand } from "../_components/cta-band";
 import { PageHeader } from "../_components/page-header";
@@ -96,8 +96,8 @@ export default function ExpertisePage() {
         <Reveal>
           <div className="overflow-hidden rounded-[12px] border border-line bg-panel">
             <Image
-              src={roboticArm}
-              alt="Exploded view of a robotic arm joint showing its gears, servo motors, bearings and fasteners"
+              src={sunexStudio}
+              alt="SUNEX LAB studio desk with a gearbox model in CAD on screen, and airliner, excavator and robotic arm models"
               placeholder="blur"
               preload
               sizes="(min-width: 1200px) 1120px, 100vw"

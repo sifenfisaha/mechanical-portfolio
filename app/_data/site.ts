@@ -24,6 +24,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/suhayl-hashim",
     instagram: "https://www.instagram.com/sunexlab",
     tiktok: "https://www.tiktok.com/@sunexlab",
+    telegram: "https://t.me/sunexlab",
   },
 };
 
@@ -638,6 +639,7 @@ export const footerLinks = [
       { label: "LinkedIn", href: site.socials.linkedin },
       { label: "Instagram", href: site.socials.instagram },
       { label: "TikTok", href: site.socials.tiktok },
+      { label: "Telegram", href: site.socials.telegram },
       { label: "Email", href: `mailto:${site.email}` },
     ],
   },

@@ -52,6 +52,8 @@ import simStressLink from "@/public/images/projects/sim-stress-link.webp";
 import simStressPillowBlock from "@/public/images/projects/sim-stress-pillow-block.webp";
 import simThermalEnclosure from "@/public/images/projects/sim-thermal-enclosure.webp";
 import simTorsional from "@/public/images/projects/sim-torsional-crankshaft.webp";
+import simTorquePulley from "@/public/images/projects/sim-torque-pulley.webp";
+import simMountingBracket from "@/public/images/projects/sim-stress-mounting-bracket.webp";
 import sofaPoster from "@/public/images/projects/sofa.webp";
 import stepperMotorPoster from "@/public/images/projects/stepper-motor.webp";
 import teslaPoster from "@/public/images/projects/tesla-car-surfacing.webp";
@@ -1175,10 +1177,10 @@ export const projects: Project[] = [
     status: "In progress",
     tags: ["Simulation"],
     type: "Simulation study",
-    summary: "Static stress studies of a link, a pillow block and a bracket.",
+    summary: "Static stress studies of a link, a pillow block and an aluminium mounting bracket.",
     tools: ["SOLIDWORKS Simulation"],
     overview: [
-      "Static finite element studies in SOLIDWORKS Simulation, plotting von Mises stress on a link, a pillow block and a curved bracket under load.",
+      "Static finite element studies in SOLIDWORKS Simulation, plotting von Mises stress on a link, a pillow block and an aluminium mounting bracket under load.",
     ],
     gallery: [
       {
@@ -1192,9 +1194,9 @@ export const projects: Project[] = [
         alt: "Pillow block coloured by von Mises stress in SOLIDWORKS Simulation",
       },
       {
-        title: "Stress study of a curved bracket",
-        src: simStressBracket,
-        alt: "Curved bracket with load arrows, coloured by stress in SOLIDWORKS Simulation",
+        title: "Stress study of an aluminium mounting bracket",
+        src: simMountingBracket,
+        alt: "Aluminium corner mounting bracket coloured by von Mises stress, highest at the inside corner, in SOLIDWORKS Simulation",
       },
     ],
   },
@@ -1204,16 +1206,21 @@ export const projects: Project[] = [
     status: "In progress",
     tags: ["Simulation"],
     type: "Simulation study",
-    summary: "A static study plotting displacement across a loaded part.",
+    summary: "Static studies plotting displacement across a loaded block and a suspension arm.",
     tools: ["SOLIDWORKS Simulation"],
     overview: [
-      "A static study in SOLIDWORKS Simulation plotting how far each region of a loaded part moves.",
+      "Static studies in SOLIDWORKS Simulation plotting how far each region of a loaded block and a curved suspension arm moves.",
     ],
     gallery: [
       {
         title: "Displacement results",
         src: simDisplacement,
         alt: "Block-shaped part coloured by displacement in SOLIDWORKS Simulation",
+      },
+      {
+        title: "Displacement of a suspension arm",
+        src: simStressBracket,
+        alt: "Curved suspension arm with load arrows, coloured by resultant displacement in SOLIDWORKS Simulation",
       },
     ],
   },
@@ -1223,12 +1230,18 @@ export const projects: Project[] = [
     status: "In progress",
     tags: ["Simulation"],
     type: "Simulation study",
-    summary: "Torsional and torque analysis of a crankshaft and piston assembly.",
-    tools: [],
+    summary: "Torque analysis of an output pulley and a crankshaft and piston assembly.",
+    tools: ["SOLIDWORKS Simulation"],
     overview: [
+      "A static study of a carbon steel output pulley under a 5,000 N·m torque, fixed at the bore, plotting resultant displacement out to the teeth.",
       "A torsional and torque analysis of a four-cylinder crankshaft, connecting rods and pistons, with results plotted across the assembly.",
     ],
     gallery: [
+      {
+        title: "Output pulley under 5,000 N·m torque",
+        src: simTorquePulley,
+        alt: "Toothed output pulley coloured by displacement in SOLIDWORKS Simulation, lowest at the bore and highest at the teeth",
+      },
       {
         title: "Crankshaft and piston results",
         src: simTorsional,

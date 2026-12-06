@@ -1,7 +1,24 @@
-import Image from "next/image";
-import sunexMachine from "@/public/images/sunex/sunex-machine.webp";
+import raceCar from "@/public/images/sunex/cad-aero-race-car.webp";
+import roboticJoint from "@/public/images/sunex/robotic-joint-exploded.webp";
+import weldingRobot from "@/public/images/sunex/robotic-arm-welding.webp";
 import { hero, site } from "../_data/site";
 import { Button } from "./button";
+import { HeroSlides } from "./hero-slides";
+
+const slides = [
+  {
+    src: weldingRobot,
+    alt: "SUNEX LAB robotic arm welding a fixture, with CAD and stress analysis screens behind it",
+  },
+  {
+    src: roboticJoint,
+    alt: "Exploded view of a yellow and black robotic arm joint showing its gears, servo motors, bearings and fasteners",
+  },
+  {
+    src: raceCar,
+    alt: "Aero race car concept assembly in SOLIDWORKS, with chassis, sidepods, front wing and suspension links",
+  },
+];
 
 export function Hero() {
   const [primary, secondary] = hero.ctas;
@@ -41,15 +58,8 @@ export function Hero() {
 
       <figure className="relative">
         <div className="blueprint-grid pointer-events-none absolute -inset-10" />
-        <div className="relative overflow-hidden rounded-[12px] border border-line bg-panel-2">
-          <Image
-            src={sunexMachine}
-            alt="A yellow and black SUNEX LAB mechanical system with linkages, gears and an electric drive in a workshop"
-            preload
-            placeholder="blur"
-            sizes="(min-width: 1200px) 540px, (min-width: 768px) 45vw, 100vw"
-            className="aspect-[4/3] h-auto w-full object-cover"
-          />
+        <div className="relative">
+          <HeroSlides slides={slides} />
         </div>
         <figcaption className="relative mt-4 flex items-center gap-3 text-[13px] font-semibold tracking-tight text-ink/80">
           <span className="h-px w-8 bg-accent" aria-hidden="true" />

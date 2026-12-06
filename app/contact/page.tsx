@@ -36,6 +36,7 @@ export default function ContactPage() {
       href: site.socials.instagram,
     },
     { label: "TikTok", value: "@sunexlab", href: site.socials.tiktok },
+    { label: "Telegram", value: "@sunexlab", href: site.socials.telegram },
     { label: "Location", value: site.location },
   ];
 
