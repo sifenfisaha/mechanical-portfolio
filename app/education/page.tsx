@@ -101,14 +101,41 @@ export default function EducationPage() {
         </div>
 
         <Reveal className="mt-4">
-          <details className="group rounded-[12px] border border-line bg-panel">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-7 text-[16px] font-semibold sm:px-10 [&::-webkit-details-marker]:hidden">
-              View all certificates ({total} more)
+          <details className="group relative overflow-hidden rounded-[12px] border-2 border-accent/60 bg-panel transition-colors open:border-line hover:border-accent">
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-accent" />
+            <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr] items-center gap-x-5 gap-y-5 p-6 sm:grid-cols-[auto_1fr_auto] sm:p-7 sm:px-10 [&::-webkit-details-marker]:hidden">
               <span
                 aria-hidden="true"
-                className="grid size-8 place-items-center rounded-full border border-line transition-transform group-open:rotate-180"
+                className="grid size-14 shrink-0 place-items-center rounded-[10px] bg-accent text-[20px] font-bold text-accent-ink"
               >
-                ▾
+                +{total}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[18px] font-semibold tracking-tight sm:text-[20px]">
+                  View all certificates
+                  <span className="sr-only"> ({total} more)</span>
+                </span>
+                <span className="mt-1 block text-[13px] text-muted">
+                  {education.moreGroups
+                    .map((group) => group.issuer)
+                    .filter((issuer) => issuer !== "Other")
+                    .join(" · ")}
+                  {" "}and more
+                </span>
+              </span>
+              <span className="col-span-2 inline-flex items-center justify-center gap-2 rounded-[6px] bg-accent px-4 sm:col-span-1 py-2.5 text-[13px] font-semibold text-accent-ink transition-transform group-hover:translate-y-[-1px]">
+                <span className="group-open:hidden">Show all</span>
+                <span className="hidden group-open:inline">Hide</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  className="size-3.5 transition-transform group-open:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
               </span>
             </summary>
             <div className="grid gap-10 border-t border-line p-7 sm:px-10 md:grid-cols-2">
