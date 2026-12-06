@@ -53,6 +53,8 @@ import simStressPillowBlock from "@/public/images/projects/sim-stress-pillow-blo
 import simThermalEnclosure from "@/public/images/projects/sim-thermal-enclosure.webp";
 import simTorsional from "@/public/images/projects/sim-torsional-crankshaft.webp";
 import simTorquePulley from "@/public/images/projects/sim-torque-pulley.webp";
+import tabletMountPoster from "@/public/images/projects/anti-theft-tablet-security-mount.webp";
+import deskLampPoster from "@/public/images/projects/desk-lamp-assembly.webp";
 import simMountingBracket from "@/public/images/projects/sim-stress-mounting-bracket.webp";
 import sofaPoster from "@/public/images/projects/sofa.webp";
 import stepperMotorPoster from "@/public/images/projects/stepper-motor.webp";
@@ -300,15 +302,24 @@ export const projects: Project[] = [
     summary:
       "Wall mount for a Samsung Galaxy Tab A11+ menu display, designed in SolidWorks and 3D printed in PETG.",
     tools: ["SolidWorks"],
-    // Photos of the printed and installed mount are still to come.
-    cardOnly: true,
     specs: [
       { label: "Device", value: "Samsung Galaxy Tab A11+" },
       { label: "Use", value: "Wall-mounted menu display" },
       { label: "Design", value: "SolidWorks" },
       { label: "Manufacture", value: "3D printed in PETG" },
     ],
-    gallery: [],
+    overview: [
+      "A wall mount that holds a Samsung Galaxy Tab A11+ as a menu display and keeps it from being taken.",
+      "The tablet slides into a base tray and a locking front frame closes over it, leaving the screen open to use. The mount was designed in SolidWorks and 3D printed in PETG.",
+    ],
+    gallery: [
+      video(
+        "anti-theft-tablet-security-mount",
+        "Mount assembly animation",
+        tabletMountPoster,
+        "Tablet security mount in SolidWorks: a black locking frame sliding over a tablet held in a teal base tray",
+      ),
+    ],
   },
   {
     slug: "preform-sack-loading-solution",
@@ -923,6 +934,27 @@ export const projects: Project[] = [
         "Chair rendering",
         chairPoster,
         "Modern chair with a white sculpted shell and wooden armrests",
+      ),
+    ],
+  },
+  {
+    slug: "desk-lamp-assembly",
+    title: "Desk Lamp Assembly",
+    status: "Live",
+    tags: ["Assembly", "Animation"],
+    type: "Product design",
+    summary: "An adjustable desk lamp with a two-part arm, exploded and reassembled.",
+    tools: ["SolidWorks"],
+    overview: [
+      "An adjustable desk lamp with a weighted base, a two-part arm, a pivot block and a reflector shade, modeled in SolidWorks.",
+      "The animation explodes the assembly into its arms, pivot and fasteners, then puts it back together.",
+    ],
+    gallery: [
+      video(
+        "desk-lamp-assembly",
+        "Desk lamp exploded view animation",
+        deskLampPoster,
+        "Adjustable black desk lamp with a yellow reflector shade on a round base",
       ),
     ],
   },
