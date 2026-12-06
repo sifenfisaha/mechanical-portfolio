@@ -78,6 +78,18 @@ export function Footer() {
           <SocialLinks />
         </div>
 
+        <p className="mt-6 text-center text-[12px] text-muted md:text-left">
+          Made with passion by{" "}
+          <a
+            href="https://nezira.work"
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent-text hover:decoration-accent"
+          >
+            nezira.work
+          </a>
+        </p>
+
       </div>
     </footer>
   );
