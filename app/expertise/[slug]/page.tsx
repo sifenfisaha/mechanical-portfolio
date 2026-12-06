@@ -8,7 +8,7 @@ import { ProjectCard } from "../../_components/project-card";
 import { CertificateLink } from "../../_components/certificate-viewer";
 import { Reveal } from "../../_components/reveal";
 import { SectionHeading } from "../../_components/section-heading";
-import { projects } from "../../_data/projects";
+import { projectPages } from "../../_data/projects";
 import { allCertificates, softwarePages } from "../../_data/site";
 
 export const dynamicParams = false;
@@ -45,12 +45,16 @@ export default async function SoftwarePage({
   const certificates = allCertificates().filter((cert) =>
     cert.title.toLowerCase().includes(item.page.certificates),
   );
-  const work = projects.flatMap((project) =>
+  // Gallery images captioned with the tool, e.g. "... (SolidWorks)".
+  const marker = `(${item.name})`;
+  const work = projectPages.flatMap((project) =>
     project.gallery
-      .filter((g) => g.src && g.title.includes(item.page.gallery))
+      .filter((g) => g.title.includes(marker))
       .map((g) => ({ ...g, project })),
   );
-  const usedIn = projects.filter((project) => project.tools.includes(item.name));
+  const usedIn = projectPages.filter((project) =>
+    project.tools.includes(item.name),
+  );
 
   const stats = [
     { value: certificates.length, label: "Certifications" },
@@ -81,9 +85,9 @@ export default async function SoftwarePage({
         <Reveal className="mt-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">
             Software
-            {item.primary && (
+            {item.core && (
               <span className="ml-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-accent-ink">
-                Primary CAD
+                Core tools
               </span>
             )}
           </p>
@@ -145,10 +149,10 @@ export default async function SoftwarePage({
               title={[`${item.name} certifications`]}
             />
             <Link
-              href="/leadership#education"
+              href="/education"
               className="swap-dark inline-flex items-center rounded-[6px] px-4 py-2.5 text-[13px] font-semibold"
             >
-              All certifications →
+              All certificates on the Education page →
             </Link>
           </Reveal>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -218,7 +222,7 @@ export default async function SoftwarePage({
                   />
                   <div className="border-t border-line px-5 py-4">
                     <p className="card-title text-[14px] font-semibold transition-colors">
-                      {g.title.replace(` ${item.page.gallery}`, "")}
+                      {g.title.replace(` ${marker}`, "")}
                     </p>
                     <p className="mt-1 text-[12px] text-muted">
                       {g.project.title}
@@ -239,7 +243,7 @@ export default async function SoftwarePage({
               title={[`Projects using ${item.name}`]}
             />
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {usedIn.map((project, i) => (
               <Reveal key={project.slug} delay={(i % 2) * 100}>
                 <ProjectCard project={project} />

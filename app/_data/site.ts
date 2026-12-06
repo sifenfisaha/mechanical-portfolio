@@ -7,18 +7,17 @@ export const site = {
   brand: "SUNEX LAB",
   owner: "Suhayl Hashim Mohammed",
   tagline: "From Machines to Intelligence.",
-  role: "Mechanical Designer",
-  positioning: [
-    "Mechanical Designer",
-    "CAD & Product Design",
-    "Automation & Robotics Enthusiast",
-  ],
+  role: "Mechanical Design Engineer",
   disciplines:
     "Mechanical Design | CAD | Product Development | Automation | Robotics",
   description:
-    "SUNEX LAB is the engineering portfolio of Suhayl Hashim Mohammed, a mechanical designer working in CAD, product design, automation and robotics.",
+    "Mechanical design engineer with product development, assemblies, animation, simulation, and automation projects from Ethiopia.",
   email: "suhaylhashim@gmail.com",
+  // Phone or WhatsApp number; shown on Contact and in the footer once set.
+  phone: "",
   location: "Ethiopia",
+  availability:
+    "Available for freelance design, collaboration, and internships.",
   // The "Download CV" buttons are hidden when this is empty.
   cvUrl: "/cv/Suhayl-Hashim-Mohammed-CV.pdf",
   socials: {
@@ -28,41 +27,33 @@ export const site = {
   },
 };
 
+// Figures used everywhere on the site; keep them in one place.
+export const stats = [
+  { value: "50+", label: "Mechanical assemblies designed" },
+  { value: "13,000+", label: "LinkedIn followers" },
+  { value: "CSWP", label: "SOLIDWORKS Certified Professional" },
+];
+
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Expertise", href: "/expertise" },
   { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/experience" },
-  { label: "Leadership", href: "/leadership" },
+  { label: "Education", href: "/education" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* ---------------------------------------------------------------- Home */
 
 export const hero = {
   title: ["Engineering ideas.", "Designing possibilities.", "Building the future."],
-  subheadline: [
-    "Mechanical Design",
-    "CAD & Product Development",
-    "Automation",
-    "Robotics",
-  ],
-  body: "I transform engineering ideas into practical design concepts through mechanical design, computer-aided design, and innovative problem-solving.",
-  tagline: "Designing today. Engineering tomorrow.",
+  body: "I'm Suhayl Hashim Mohammed, a mechanical design engineer building products, mechanisms, and automated systems from first concept to detailed model.",
+  caption: "Designing today. Engineering tomorrow.",
   ctas: [
     { label: "Explore My Projects", href: "/projects" },
-    { label: "Discover My Expertise", href: "/expertise" },
     { label: "Let's Connect", href: "/contact" },
   ],
-};
-
-export const intro = {
-  paragraphs: [
-    "My work combines mechanical engineering knowledge, 3D modeling, product development, and an interest in intelligent systems.",
-    "From designing mechanical components and complex assemblies to exploring automation and robotics, I am driven by the challenge of turning ideas into engineering solutions.",
-  ],
-  belief:
-    "I believe every great machine begins with an idea, develops through thoughtful design, and becomes meaningful through practical application.",
 };
 
 export const vision = {
@@ -70,7 +61,7 @@ export const vision = {
   title: ["From mechanical design", "to intelligent systems."],
   paragraphs: [
     "I believe the future of engineering will be shaped by the integration of mechanical systems, artificial intelligence, automation, and robotics.",
-    "My ambition is to contribute to the development of intelligent machines and advanced engineering technologies.",
+    "I'm committed to continuous learning and practical experimentation.",
   ],
   interestsLabel: "I am particularly interested in",
   interests: [
@@ -82,8 +73,6 @@ export const vision = {
     "Advanced Mechanical Design",
     "Robotics and AI Integration",
   ],
-  commitment:
-    "I am committed to continuous learning, practical experimentation, and developing the technical capabilities required to contribute to the next generation of engineering.",
   closing:
     "The future is not only something we imagine. It is something we design, engineer, and build.",
 };
@@ -96,9 +85,9 @@ export const about = {
   subheadline:
     "Curiosity drives innovation. Engineering turns ideas into reality.",
   paragraphs: [
-    "I am Suhayl Hashim Mohammed, a mechanical design enthusiast passionate about engineering innovation, product development, automation, and robotics.",
+    "I am Suhayl Hashim Mohammed, a mechanical design engineer passionate about engineering innovation, product development, automation, and robotics.",
     "My journey is driven by a deep interest in understanding how machines work, how mechanical systems interact, and how engineering can solve real-world problems.",
-    "I work with professional CAD software to develop 3D models, mechanical components, assemblies, and engineering concepts. My experience also includes practical engineering projects, automotive workshop environments, and exposure to automation and control systems.",
+    "I work with professional CAD, simulation, and automation software to develop 3D models, mechanical components, assemblies, and engineering concepts. I have designed more than 50 mechanical assemblies, and my experience also includes industry design work, automotive workshop environments, and automation and control systems.",
     "I enjoy exploring the connection between mechanical engineering and emerging technologies. My interests extend beyond traditional machine design into robotics, intelligent machines, and advanced engineering systems.",
     "Alongside technical development, I value leadership, creativity, collaboration, and continuous learning.",
     "I believe engineering is more than designing machines. It is about understanding problems, developing solutions, and creating technologies that improve the way people live and work.",
@@ -114,7 +103,7 @@ export const about = {
     "I don't just want to understand how machines work. I want to help design what comes next.",
   facts: [
     { label: "Based in", value: "Ethiopia" },
-    { label: "Primary CAD", value: "SolidWorks · CATIA V5" },
+    { label: "Core tools", value: "Professional CAD, simulation & automation software" },
     { label: "Certification", value: "Certified SolidWorks Professional (CSWP)" },
     { label: "Focus", value: "Mechanical design, automation & robotics" },
     { label: "Languages", value: "English · Amharic · Arabic" },
@@ -126,38 +115,68 @@ export const about = {
 export const capabilities = {
   eyebrow: "What I Do",
   title: ["Engineering capabilities"],
-  body: "My work and technical interests cover several interconnected areas of engineering, from mechanical design to intelligent systems.",
+  body: "My work covers several interconnected areas of engineering, from mechanical design to intelligent systems.",
+  // Expertise cards. `tag` is the matching filter on /projects.
   items: [
     {
-      number: "01",
       title: "Mechanical Design",
-      text: "Developing mechanical components, assemblies, mechanisms, and engineering concepts with attention to functionality, structural considerations, and practical application.",
+      text: "Components, assemblies, and mechanisms designed for function, structure, and practical use.",
+      tag: "3D Modeling",
     },
     {
-      number: "02",
-      title: "Computer-Aided Design",
-      text: "Creating detailed 3D models, mechanical assemblies, technical drawings, and engineering visualizations using professional CAD software.",
+      title: "3D Modeling",
+      text: "Parts, surfacing, sheet metal, and product geometry in professional CAD software.",
+      tag: "3D Modeling",
     },
     {
-      number: "03",
+      title: "Assembly Design",
+      text: "Mates, motion constraints, bills of material, and exploded views.",
+      tag: "Assembly",
+    },
+    {
+      title: "Animation and Motion Study",
+      text: "Kinematic animations, mechanism motion, and design walkthroughs.",
+      tag: "Animation",
+    },
+    {
+      title: "Simulation and Analysis",
+      text: "Finite element analysis for stress, deflection, and modal behavior; CFD; torsional and torque analysis; motion analysis.",
+      tag: "Simulation",
+    },
+    {
       title: "Product Development",
-      text: "Exploring engineering ideas from initial concepts to detailed designs through modeling, design iteration, and problem-solving.",
+      text: "Engineering ideas developed from first concept to detailed design through modeling and iteration.",
+      tag: "3D Modeling",
     },
     {
-      number: "04",
-      title: "Engineering Analysis",
-      text: "Applying engineering calculations and developing simulation skills to understand mechanical behavior and evaluate design concepts.",
+      title: "Automation and Control",
+      text: "Mechanical systems combined with sensors, controllers, PLCs, and programming.",
+      tag: "Automation",
     },
     {
-      number: "05",
-      title: "Automation & Control",
-      text: "Exploring the integration of mechanical systems, electrical components, sensors, controllers, and programming to develop automated solutions.",
+      title: "Robotics and Intelligent Systems",
+      text: "Mechanical design integrated with programming and artificial intelligence.",
+      tag: "Automation",
     },
     {
-      number: "06",
-      title: "Robotics & Intelligent Systems",
-      text: "Developing knowledge in robotics, intelligent machines, and the integration of mechanical engineering with programming and artificial intelligence.",
+      title: "Technical Drawing",
+      text: "Dimensioned drawings, GD&T basics, and bills of material.",
+      tag: "3D Modeling",
     },
+    {
+      title: "PDM and Collaborative Design",
+      text: "Data management and version control with SOLIDWORKS PDM and ENOVIA.",
+      tag: "Assembly",
+    },
+  ],
+  // Homepage "What I Do": six areas, described with the Expertise copy above.
+  home: [
+    { title: "Mechanical Design", from: "Mechanical Design" },
+    { title: "Computer-Aided Design", from: "3D Modeling" },
+    { title: "Product Development", from: "Product Development" },
+    { title: "Engineering Analysis", from: "Simulation and Analysis" },
+    { title: "Automation and Control", from: "Automation and Control" },
+    { title: "Robotics and Intelligent Systems", from: "Robotics and Intelligent Systems" },
   ],
 };
 
@@ -173,7 +192,8 @@ export const proficiencyLevel: Record<Proficiency, number> = {
 export type Software = {
   name: string;
   proficiency: Proficiency;
-  primary?: boolean;
+  /** Marked as a core tool. */
+  core?: boolean;
   body: string;
   capabilities?: string[];
   /** Tools with enough material get a detail page at /expertise/<slug>. */
@@ -181,57 +201,46 @@ export type Software = {
     slug: string;
     /** Certificates whose title contains this text (case-insensitive). */
     certificates: string;
-    /** Gallery images whose caption contains this text, e.g. "(SolidWorks)". */
-    gallery: string;
   };
 };
 
 export const software = {
   eyebrow: "Software & Technical Skills",
   title: ["Engineering tools.", "Digital capabilities."],
-  body: "I use engineering software and digital tools to design, model, document, and explore mechanical and automated systems.",
-  bodyMore:
-    "My technical toolkit includes professional CAD platforms, engineering drafting tools, simulation software, and automation technologies.",
+  body: "Professional CAD, simulation, and automation software, plus the programming and data tools I use alongside them.",
   groups: [
     {
-      title: "Mechanical CAD & Product Design",
+      title: "Design and CAD",
+      intro: "Modeling parts, assemblies, surfaces, and drawings.",
       items: [
         {
           name: "SolidWorks",
           proficiency: "Proficient",
-          primary: true,
-          page: {
-            slug: "solidworks",
-            certificates: "solidworks",
-            gallery: "(SolidWorks)",
-          },
-          body: "My primary mechanical design tool for developing 3D parts, assemblies, technical drawings, and mechanical product concepts.",
+          core: true,
+          page: { slug: "solidworks", certificates: "solidworks" },
+          body: "Used for 3D parts, assemblies, technical drawings, motion studies, and mechanical product concepts.",
           capabilities: [
             "3D Part Modeling",
             "Assembly Design",
             "Engineering Drawings",
-            "Mechanical Component Design",
+            "Surfacing & Sheet Metal",
             "Exploded Views",
+            "Motion Study",
+            "Mold Tools",
             "Design Visualization",
-            "Motion Study Workflows",
-            "Basic Simulation Workflows",
           ],
         },
         {
           name: "CATIA V5",
           proficiency: "Proficient",
-          primary: true,
-          page: {
-            slug: "catia-v5",
-            certificates: "catia",
-            gallery: "(CATIA V5)",
-          },
-          body: "A professional CAD platform used for mechanical modeling, product design, and assembly development.",
+          core: true,
+          page: { slug: "catia-v5", certificates: "catia" },
+          body: "Used for mechanical modeling, product design, aircraft assemblies, and kinematics.",
           capabilities: [
             "Part Design",
             "Assembly Design",
             "Generative Shape Design",
-            "Sketch-Based Modeling",
+            "Kinematics (DMU)",
             "Mechanical Component Development",
             "3D Product Modeling",
           ],
@@ -239,58 +248,77 @@ export const software = {
         {
           name: "Autodesk Fusion 360",
           proficiency: "Working Knowledge",
-          body: "Experience with 3D modeling and integrated product design workflows.",
+          body: "3D modeling and integrated product design workflows.",
         },
         {
           name: "AutoCAD",
           proficiency: "Working Knowledge",
-          body: "Experience with engineering drafting, technical drawings, dimensioning, and 2D layouts.",
+          body: "Engineering drafting, technical drawings, dimensioning, and 2D layouts.",
+        },
+        {
+          name: "Siemens NX",
+          proficiency: "Currently Learning",
+          body: "Advanced CAD modeling and integrated product engineering workflows.",
         },
       ],
     },
     {
-      title: "Engineering Simulation & Advanced Design",
+      title: "Simulation",
+      intro: "Checking stress, deflection, flow, and motion before anything is built.",
       items: [
         {
-          name: "Siemens NX",
-          proficiency: "Currently Learning",
-          body: "Developing knowledge of advanced CAD modeling and integrated product engineering workflows.",
+          name: "SOLIDWORKS Simulation",
+          proficiency: "Working Knowledge",
+          body: "Static stress and displacement studies, flow simulation, and motion analysis.",
         },
         {
           name: "ANSYS",
           proficiency: "Currently Learning",
-          body: "Exploring finite element analysis, structural simulation, stress distribution, and deformation analysis.",
+          body: "Finite element analysis, structural simulation, stress distribution, and deformation.",
         },
       ],
     },
     {
-      title: "Automation & Control",
+      title: "Automation and Control",
+      intro: "Bringing sensors, controllers, and logic into mechanical systems.",
       items: [
         {
           name: "Arduino",
           proficiency: "Working Knowledge",
-          body: "Working knowledge of microcontrollers, basic programming, sensors, and electronic system integration.",
+          body: "Microcontrollers, basic programming, sensors, and electronic system integration.",
         },
         {
-          name: "Siemens PLC & Zelio Logic",
+          name: "Siemens PLC and Zelio Logic",
           proficiency: "Working Knowledge",
-          body: "Working knowledge of PLC fundamentals, ladder logic, control concepts, and basic automation systems.",
+          body: "PLC fundamentals, ladder logic, control concepts, and basic automation systems.",
         },
       ],
     },
-  ] satisfies { title: string; items: Software[] }[],
-  programming: ["C/C++", "Python Fundamentals"],
-  productivity: [
-    "Google Workspace",
-    "Canva",
-    "Technical Documentation",
-    "Engineering Presentations",
-    "Project Coordination",
-  ],
+    {
+      title: "Programming and Data",
+      intro: "Code for control logic, analysis, and dashboards.",
+      items: [
+        {
+          name: "Python",
+          proficiency: "Working Knowledge",
+          body: "Scripting and data analysis.",
+        },
+        {
+          name: "C/C++",
+          proficiency: "Working Knowledge",
+          body: "Embedded and microcontroller programming.",
+        },
+        {
+          name: "SQL",
+          proficiency: "Working Knowledge",
+          body: "Querying and preparing data for analysis and dashboards.",
+        },
+      ],
+    },
+  ] satisfies { title: string; intro: string; items: Software[] }[],
 };
 
-// Moving tool ticker on the homepage; SolidWorks and CATIA V5 lead as the
-// primary tools. `href` points to a detail page where one exists.
+// Tool ticker on the homepage. `href` points to a detail page where one exists.
 export const toolStrip: { name: string; href?: string }[] = [
   { name: "SolidWorks", href: "/expertise/solidworks" },
   { name: "CATIA V5", href: "/expertise/catia-v5" },
@@ -302,129 +330,118 @@ export const toolStrip: { name: string; href?: string }[] = [
   { name: "Arduino" },
   { name: "Siemens PLC" },
   { name: "Python" },
-  { name: "C++" },
+  { name: "C/C++" },
 ];
 
 /* ----------------------------------------------------------- Experience */
+
+type Bullet = string | { label: string; href: string };
 
 export const experience = {
   eyebrow: "Professional Experience",
   title: ["Practical experience.", "Engineering exposure."],
   body: "Mechanical design work in industry and as a freelancer, alongside hands-on time in automotive workshops.",
+  // Newest first. Dates use the "Jul 2026 – Present" format.
   items: [
     {
       role: "Mechanical Design Engineer (Intern)",
       organization: "Top Water Ethiopia",
-      period: "July 2026–Present",
-      description:
-        "On-site internship in Addis Ababa supporting mechanical design and system analysis for water infrastructure equipment.",
+      period: "Jul 2026 – Present",
       areas: [
         "Mechanical design support",
         "System analysis",
         "Water infrastructure equipment",
-      ],
+        {
+          label: "Preform sack-loading solution",
+          href: "/projects/preform-sack-loading-solution",
+        },
+      ] as Bullet[],
       summary:
-        "Applying mechanical design and analysis skills to equipment used in water infrastructure.",
+        "On-site in Addis Ababa supporting mechanical design and system analysis for water infrastructure equipment.",
     },
     {
       role: "Dala Studio Campus Ambassador",
       organization: "Gebeya Inc.",
-      period: "April 2026–Present",
-      description:
-        "Representing Gebeya's Dala Studio program on campus, supporting student engagement and outreach initiatives.",
+      period: "Apr 2026 – Present",
       areas: [
         "Campus representation",
         "Student engagement",
         "Outreach initiatives",
-      ],
+      ] as Bullet[],
       summary:
-        "Connecting students with Gebeya's Dala Studio program through on-campus engagement and outreach.",
+        "Represents Gebeya's Dala Studio program on campus, supporting student engagement and outreach.",
     },
     {
-      role: "Product Design & Data Analytics Specialist (Freelance)",
+      role: "Product Design and Data Analytics Specialist (Freelance)",
       organization: "SUNEX LAB",
-      period: "December 2025–Present",
-      description:
-        "Self-employed product design work: designing and modeling mechanical assemblies in SolidWorks and sharing product design breakdowns.",
+      period: "Dec 2025 – Present",
       areas: [
-        "10+ mechanical assemblies in SolidWorks",
-        "Hydraulic systems",
-        "Motors",
-        "Consumer products",
+        "50+ mechanical assemblies in professional CAD software",
+        { label: "Hydraulic systems", href: "/projects#hydraulics" },
+        { label: "Motors", href: "/projects/stepper-motor" },
+        { label: "Consumer products", href: "/projects#3d-modeling" },
         "Data analytics: SQL, Python, dashboards",
-        "Product design content on LinkedIn",
-      ],
+        "Product design breakdowns on LinkedIn",
+      ] as Bullet[],
       summary:
-        "Built a personal brand around product design breakdowns, growing to more than 11,000 followers on LinkedIn.",
+        "Designed more than 50 mechanical assemblies and shares product design breakdowns with over 13,000 LinkedIn followers.",
     },
     {
       role: "Mechanical Engineering Intern",
       organization: "Tamrin Motors",
-      period: "July–September 2025",
-      description:
-        "Completed a 45-day practical internship gaining exposure to automotive maintenance, inspection, and repair processes.",
+      period: "Jul – Sep 2025",
       areas: [
         "Vehicle inspection and maintenance",
         "Suspension systems",
         "Transmission systems",
-        "Vehicle body dent repair",
-        "Painting and finishing processes",
-        "Chassis inspection and repair processes",
-      ],
+        "Chassis inspection and repair",
+        "Body dent repair and painting",
+      ] as Bullet[],
       summary:
-        "Gained practical exposure to automotive systems, mechanical components, workshop procedures, and vehicle maintenance practices.",
+        "45-day internship in vehicle inspection and maintenance, suspension, transmission, chassis repair, and painting.",
     },
     {
       role: "Automotive Workshop Trainee",
       organization: "Delil Garage",
-      period: "June–September 2024",
-      description:
-        "Gained practical exposure to automotive workshop operations, particularly transmission systems and vehicle maintenance.",
+      period: "Jun – Sep 2024",
       areas: [
         "Transmission systems",
-        "Automotive components",
-        "Workshop practices",
+        "Vehicle maintenance",
         "Mechanical troubleshooting",
-        "Vehicle maintenance processes",
-      ],
+        "Workshop practices",
+      ] as Bullet[],
       summary:
-        "Developed practical familiarity with automotive components, workshop environments, and mechanical maintenance activities.",
+        "Hands-on work with transmission systems, vehicle maintenance, and mechanical troubleshooting.",
     },
   ],
 };
 
-/* ---------------------------------------------- Leadership & Education */
+/* ----------------------------------------------------------- Leadership */
 
 export const leadership = {
   eyebrow: "Leadership & Community",
-  title: ["Beyond engineering:", "leadership & impact."],
+  title: ["Beyond engineering:", "leadership and impact."],
   body: "Engineering is strengthened by communication, teamwork, responsibility, and the ability to work toward shared goals.",
-  bodyMore:
-    "My leadership experience has helped me develop organizational, coordination, and community engagement skills.",
   items: [
     {
       role: "President",
       organization: "Hira Muslim Students Association",
       period: "Since 2019",
       description:
-        "Contributing to student leadership, educational development, community engagement, and organizational activities.",
-      listLabel: "Responsibilities",
+        "Leads the association's organizational activities, educational initiatives, and student programs.",
       list: [
         "Coordinating organizational activities",
         "Supporting educational initiatives",
         "Organizing student programs and events",
-        "Encouraging teamwork and participation",
-        "Supporting leadership and community development",
       ],
       stats: [],
     },
     {
       role: "Student Council President",
       organization: "High School",
-      period: "High school",
+      period: "",
       description:
-        "Led student governance initiatives and represented peer interests to the school administration.",
-      listLabel: "Responsibilities",
+        "Led student governance initiatives and represented student interests to the administration.",
       list: [
         "Leading student governance initiatives",
         "Representing student interests to the administration",
@@ -433,16 +450,14 @@ export const leadership = {
     },
     {
       role: "Program Organizer / Volunteer",
-      organization: "AI & Computer Literacy Initiative",
-      period: "10-week program",
+      organization: "AI and Computer Literacy Initiative",
+      period: "",
       description:
-        "Contributed to organizing a 10-week AI and computer-literacy initiative for 25 children. The program recorded more than 90% attendance.",
-      listLabel: "Contributions",
+        "Organized a 10-week AI and computer-literacy program for 25 children, with more than 90% attendance.",
       list: [
-        "Supporting program organization",
+        "Program organization",
         "Coordinating learning activities",
-        "Encouraging digital literacy",
-        "Introducing young learners to AI and technology concepts",
+        "Introducing young learners to AI and technology",
       ],
       stats: [
         { value: "10", label: "Weeks" },
@@ -451,17 +466,20 @@ export const leadership = {
       ],
     },
     {
-      role: "Group Leadership & Collaboration",
+      role: "Group Leadership and Collaboration",
       organization: "ALX Pathway",
       period: "",
       description:
-        "Contributed to group coordination, peer engagement, and collaborative learning throughout the ALX Pathway learning journey.",
-      listLabel: "",
-      list: [],
+        "Coordinated group work and collaborative learning throughout the ALX Pathway program.",
+      list: ["Group coordination", "Peer engagement", "Collaborative learning"],
       stats: [],
     },
   ],
 };
+
+/* ------------------------------------------------------------ Education */
+
+const ds = "Dassault Systèmes";
 
 export const education = {
   eyebrow: "Education & Certifications",
@@ -471,91 +489,122 @@ export const education = {
     institution: "Adama Science and Technology University (ASTU)",
     location: "Ethiopia",
     status: "In Progress",
+    // Expected graduation year, once confirmed.
+    expected: "",
   },
-  // Featured certifications, shown as cards. Each `href` is a certificate
-  // file (PDF or image) in /public/certificates.
+  // Featured certificates, always visible. Each `href` is a certificate file
+  // (PDF or image) in /public/certificates. Show title, issuer and date only.
   certifications: [
     {
-      title: "SOLIDWORKS Design Professional (CSWP)",
-      body: "Professional certification demonstrating knowledge and proficiency in SolidWorks.",
-      issuer: "Dassault Systèmes",
+      title: "Certified SOLIDWORKS Professional (CSWP)",
+      issuer: ds,
       date: "June 2026",
       href: "/certificates/solidworks-design-professional-cswp.pdf",
     },
     {
       title: "SOLIDWORKS Design Associate (CSWA)",
-      body: "Associate certification in SolidWorks part, assembly and drawing fundamentals.",
-      issuer: "Dassault Systèmes",
+      issuer: ds,
       date: "June 2026",
       href: "/certificates/solidworks-design-associate-cswa.pdf",
     },
     {
       title: "SOLIDWORKS Simulation Associate",
-      body: "Associate certification in finite element analysis with SolidWorks Simulation.",
-      issuer: "Dassault Systèmes",
+      issuer: ds,
       date: "September 2026",
       href: "/certificates/solidworks-simulation-associate.pdf",
     },
     {
       title: "ALX Pathway Foundations",
-      body: "Graduate of the 8-month ALX Pathway Foundations program in tech-related education and career skills.",
       issuer: "ALX",
       date: "December 2025",
       href: "/certificates/alx-pathway-foundations.webp",
     },
-  ] as {
-    title: string;
-    body: string;
-    issuer?: string;
-    date?: string;
-    href?: string;
-  }[],
-  // Remaining certificates, shown as a compact list.
-  moreCertificates: [
-    { title: "SOLIDWORKS Additive Manufacturing Associate", issuer: "Dassault Systèmes", date: "June 2026", href: "/certificates/solidworks-additive-manufacturing-associate.pdf" },
-    { title: "SOLIDWORKS Electrical Design Associate", issuer: "Dassault Systèmes", date: "June 2026", href: "/certificates/solidworks-electrical-design-associate.pdf" },
-    { title: "SOLIDWORKS Sustainability Associate", issuer: "Dassault Systèmes", date: "June 2026", href: "/certificates/solidworks-sustainability-associate.pdf" },
-    { title: "SOLIDWORKS xDesign Associate", issuer: "Dassault Systèmes", date: "June 2026", href: "/certificates/solidworks-xdesign-associate.pdf" },
-    { title: "SOLIDWORKS xShape Associate", issuer: "Dassault Systèmes", date: "June 2026", href: "/certificates/solidworks-xshape-associate.pdf" },
-    { title: "SOLIDWORKS xMold Associate", issuer: "Dassault Systèmes", date: "June 2026", href: "/certificates/solidworks-xmold-associate.pdf" },
-    { title: "SOLIDWORKS PDM Associate", issuer: "Dassault Systèmes", date: "August 2026", href: "/certificates/solidworks-pdm-associate.pdf" },
-    { title: "Collaborative Designer for SOLIDWORKS Associate", issuer: "Dassault Systèmes", date: "August 2026", href: "/certificates/collaborative-designer-for-solidworks-associate.pdf" },
-    { title: "ENOVIA Collaborative Industry Innovator Associate", issuer: "Dassault Systèmes", date: "August 2026", href: "/certificates/enovia-collaborative-industry-innovator-associate.pdf" },
-    { title: "3DSwymer Associate", issuer: "Dassault Systèmes", date: "August 2026", href: "/certificates/3dswymer-associate.pdf" },
-    { title: "CATIA V5 Basics", issuer: "Great Learning Academy", date: "July 2024", href: "/certificates/catia-v5-basics.pdf" },
-    { title: "Google Data Analytics Professional Certificate", issuer: "Google / Coursera", date: "July 2026", href: "/certificates/google-data-analytics.pdf" },
-    { title: "Introduction to Data Analysis Using Python", issuer: "Google / Coursera", date: "July 2026", href: "/certificates/intro-data-analysis-python.pdf" },
-    { title: "Adobe Visual Design: Photoshop, Illustrator, InDesign", issuer: "O'Reilly", date: "March 2026", href: "/certificates/adobe-visual-design.pdf" },
-    { title: "Photoshop CC Basics", issuer: "O'Reilly", date: "February 2026", href: "/certificates/photoshop-cc-basics.pdf" },
-    { title: "Digital Marketing Analytics", issuer: "O'Reilly", date: "January 2026", href: "/certificates/digital-marketing-analytics.pdf" },
-    { title: "ALX Data Analytics (6-month programme)", issuer: "ALX", date: "April 2026", href: "/certificates/alx-data-analytics.webp" },
-    { title: "ALX Founder Academy", issuer: "ALX", date: "May 2026", href: "/certificates/alx-founder-academy.webp" },
-    { title: "ALX Professional Foundations", issuer: "ALX", date: "December 2025", href: "/certificates/alx-professional-foundations.webp" },
-    // Listed on the CV; no certificate file supplied yet, so these have no link.
-    { title: "Microsoft Excel Professional Certificate", issuer: "Microsoft" },
-    { title: "Data & AI Literacy", issuer: "IBM" },
-    { title: "AI Literacy", issuer: "Microsoft" },
-
-    { title: "Agile Scrum Project Management" },
-    { title: "UX Design" },
-  ] as { title: string; issuer?: string; date?: string; href?: string }[],
-  development: [
-    "Data Engineering learning through ALX",
-    "Ongoing development in mechanical design",
-    "Continuous learning in programming and automation",
-    "Developing knowledge in robotics and intelligent systems",
-    "Exploring advanced engineering simulation",
+  ] as Certificate[],
+  // Everything else, grouped by issuer under "View all".
+  moreGroups: [
+    {
+      issuer: ds,
+      items: [
+        { title: "SOLIDWORKS Additive Manufacturing Associate", date: "June 2026", href: "/certificates/solidworks-additive-manufacturing-associate.pdf" },
+        { title: "SOLIDWORKS Electrical Design Associate", date: "June 2026", href: "/certificates/solidworks-electrical-design-associate.pdf" },
+        { title: "SOLIDWORKS Sustainability Associate", date: "June 2026", href: "/certificates/solidworks-sustainability-associate.pdf" },
+        { title: "SOLIDWORKS xDesign Associate", date: "June 2026", href: "/certificates/solidworks-xdesign-associate.pdf" },
+        { title: "SOLIDWORKS xShape Associate", date: "June 2026", href: "/certificates/solidworks-xshape-associate.pdf" },
+        { title: "SOLIDWORKS xMold Associate", date: "June 2026", href: "/certificates/solidworks-xmold-associate.pdf" },
+        { title: "SOLIDWORKS PDM Associate", date: "August 2026", href: "/certificates/solidworks-pdm-associate.pdf" },
+        { title: "Collaborative Designer for SOLIDWORKS Associate", date: "August 2026", href: "/certificates/collaborative-designer-for-solidworks-associate.pdf" },
+        { title: "ENOVIA Collaborative Industry Innovator Associate", date: "August 2026", href: "/certificates/enovia-collaborative-industry-innovator-associate.pdf" },
+        { title: "3DSwymer Associate", date: "August 2026", href: "/certificates/3dswymer-associate.pdf" },
+      ],
+    },
+    {
+      issuer: "Great Learning Academy",
+      items: [
+        { title: "CATIA V5 Basics", date: "July 2024", href: "/certificates/catia-v5-basics.pdf" },
+      ],
+    },
+    {
+      issuer: "Google / Coursera",
+      items: [
+        { title: "Google Data Analytics Professional Certificate", date: "July 2026", href: "/certificates/google-data-analytics.pdf" },
+        { title: "Introduction to Data Analysis Using Python", date: "July 2026", href: "/certificates/intro-data-analysis-python.pdf" },
+      ],
+    },
+    {
+      issuer: "ALX",
+      items: [
+        { title: "ALX Data Analytics", date: "April 2026", href: "/certificates/alx-data-analytics.webp" },
+        { title: "ALX Founder Academy", date: "May 2026", href: "/certificates/alx-founder-academy.webp" },
+        { title: "ALX Professional Foundations", date: "December 2025", href: "/certificates/alx-professional-foundations.webp" },
+      ],
+    },
+    {
+      issuer: "O'Reilly",
+      items: [
+        { title: "Adobe Visual Design", date: "March 2026", href: "/certificates/adobe-visual-design.pdf" },
+        { title: "Photoshop CC Basics", date: "February 2026", href: "/certificates/photoshop-cc-basics.pdf" },
+        { title: "Digital Marketing Analytics", date: "January 2026", href: "/certificates/digital-marketing-analytics.pdf" },
+      ],
+    },
+    {
+      issuer: "Other",
+      // Listed on the CV; no certificate files supplied yet, so no links.
+      items: [
+        { title: "Microsoft Excel Professional Certificate" },
+        { title: "IBM Data and AI Literacy" },
+        { title: "Microsoft AI Literacy" },
+        { title: "Agile Scrum Project Management" },
+        { title: "UX Design" },
+      ],
+    },
+  ] as { issuer: string; items: Certificate[] }[],
+  currentLearning: [
+    "Mechanical design",
+    "Programming and automation",
+    "Robotics and intelligent systems",
+    "Advanced engineering simulation",
   ],
+};
+
+export type Certificate = {
+  title: string;
+  issuer?: string;
+  date?: string;
+  href?: string;
 };
 
 /* -------------------------------------------------------------- Contact */
 
 export const contact = {
   eyebrow: "Contact",
-  title: ["Let's build something", "meaningful."],
-  paragraphs: [
-    "I welcome opportunities to connect with engineering professionals, researchers, organizations, innovators, and potential collaborators.",
-    "Whether it involves mechanical design, CAD projects, product development, engineering innovation, automation, or robotics, I am always interested in meaningful opportunities to learn, collaborate, and create.",
+  title: ["Have an engineering idea,", "project, or opportunity?"],
+  body: "Let's turn ideas into engineering solutions.",
+  inquiryTypes: [
+    "Freelance design",
+    "Client project",
+    "Internship or job",
+    "Collaboration",
+    "Other",
   ],
   cta: {
     title: "Have an engineering idea, project, or opportunity?",
@@ -578,8 +627,8 @@ export const footerLinks = [
     title: "Background",
     links: [
       { label: "Experience", href: "/experience" },
+      { label: "Education", href: "/education" },
       { label: "Leadership", href: "/leadership" },
-      { label: "Education", href: "/leadership#education" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -607,7 +656,12 @@ export function softwarePages() {
   );
 }
 
-/** Every certificate on the site, featured first. */
-export function allCertificates() {
-  return [...education.certifications, ...education.moreCertificates];
+/** Every certificate on the site, featured first, each with its issuer. */
+export function allCertificates(): Certificate[] {
+  return [
+    ...education.certifications,
+    ...education.moreGroups.flatMap((group) =>
+      group.items.map((item) => ({ issuer: group.issuer, ...item })),
+    ),
+  ];
 }

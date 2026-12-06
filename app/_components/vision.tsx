@@ -23,9 +23,6 @@ export function Vision() {
                 {p}
               </p>
             ))}
-            <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-muted">
-              {vision.commitment}
-            </p>
           </Reveal>
 
           <Reveal delay={100}>

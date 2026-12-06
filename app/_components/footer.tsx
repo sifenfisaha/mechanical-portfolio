@@ -24,6 +24,17 @@ export function Footer() {
             >
               {site.email}
             </a>
+            {site.phone && (
+              <a
+                href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}
+                className="mt-2 block text-[13px] font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+              >
+                {site.phone}
+              </a>
+            )}
+            <p className="mt-4 max-w-[300px] text-[12px] leading-relaxed text-muted">
+              {site.availability}
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">

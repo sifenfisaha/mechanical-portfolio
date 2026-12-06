@@ -24,7 +24,7 @@ const marks: Record<string, ReactNode> = {
   Python: (
     <path d="M11 3h3a3 3 0 0 1 3 3v4H9v1H5a2 2 0 0 1-2-2V8a3 3 0 0 1 3-3h5zm2 18h-3a3 3 0 0 1-3-3v-4h8v-1h4a2 2 0 0 1 2 2v1a3 3 0 0 1-3 3h-5z" />
   ),
-  "C++": (
+  "C/C++": (
     <path d="M10 5a7 7 0 1 0 0 14v-4a3 3 0 1 1 0-6zm6 3h2v2h2v2h-2v2h-2v-2h-2v-2h2z" />
   ),
 };
@@ -65,14 +65,20 @@ function Item({ name, href, hidden }: { name: string; href?: string; hidden?: bo
 }
 
 // Tool ticker: two copies of the list slide left in a loop and pause on hover.
-// With reduced motion the list sits still and wraps instead.
+// On small screens and with reduced motion the list sits still and wraps.
 export function Tools() {
   return (
     <section
-      aria-label="Tools I work with"
-      className="mx-auto max-w-[1200px] px-5 md:px-10"
+      aria-labelledby="tools-label"
+      className="mx-auto max-w-[1200px] px-5 pt-10 md:px-10"
     >
-      <div className="marquee marquee-fade overflow-hidden border-y border-line py-7">
+      <p
+        id="tools-label"
+        className="text-center text-[12px] font-semibold uppercase tracking-[0.16em] text-muted"
+      >
+        Tools I design with
+      </p>
+      <div className="marquee marquee-fade mt-4 overflow-hidden border-y border-line py-7">
         <div className="marquee-track flex w-max">
           <ul className="flex">
             {toolStrip.map((tool) => (

@@ -11,8 +11,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://suhayl.pro.et"),
   title: {
-    default: `${site.brand} | ${site.owner}, ${site.role}`,
+    default: `${site.owner} | ${site.role} | ${site.brand}`,
     template: `%s | ${site.brand}`,
   },
   description: site.description,
@@ -21,11 +22,11 @@ export const metadata: Metadata = {
   keywords: [
     "SUNEX LAB",
     site.owner,
+    "mechanical design engineer",
     "mechanical design",
     "CAD",
-    "SolidWorks",
-    "CATIA V5",
-    "product design",
+    "product development",
+    "simulation",
     "automation",
     "robotics",
     "Ethiopia",

@@ -8,7 +8,7 @@ import { ContactForm } from "./contact-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with SUNEX LAB about mechanical design, CAD projects, product development, automation or robotics.",
+    "Contact Suhayl Hashim Mohammed at SUNEX LAB about freelance mechanical design, client projects, internships, jobs or collaboration.",
 };
 
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
@@ -16,6 +16,15 @@ const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 export default function ContactPage() {
   const details = [
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
+    ...(site.phone
+      ? [
+          {
+            label: "Phone / WhatsApp",
+            value: site.phone,
+            href: `tel:${site.phone.replace(/[^+\d]/g, "")}`,
+          },
+        ]
+      : []),
     {
       label: "LinkedIn",
       value: strip(site.socials.linkedin),
@@ -35,10 +44,11 @@ export default function ContactPage() {
       <PageHeader
         eyebrow={contact.eyebrow}
         title={contact.title}
-        body={contact.paragraphs[0]}
+        body={contact.body}
       >
-        <p className="mt-3 max-w-[560px] text-[15px] leading-relaxed text-muted">
-          {contact.paragraphs[1]}
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent px-3 py-1 text-[12px] font-semibold text-accent-text">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+          {site.availability}
         </p>
       </PageHeader>
 
@@ -80,12 +90,6 @@ export default function ContactPage() {
             </dl>
 
             <div className="mt-auto pt-10">
-              <p className="text-[18px] font-semibold leading-snug tracking-tight">
-                {contact.cta.title}
-              </p>
-              <p className="mt-2 text-[14px] text-accent-text">
-                {contact.cta.body}
-              </p>
               {site.cvUrl && (
                 <Button href={site.cvUrl} download className="mt-6">
                   Download CV

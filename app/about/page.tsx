@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import portrait from "@/public/images/sunex/suhayl-portrait.webp";
+import portrait from "@/public/images/sunex/suhayl-portrait-2026.webp";
+import { ArrowLink } from "../_components/arrow-link";
 import { Button } from "../_components/button";
 import { CtaBand } from "../_components/cta-band";
 import { PageHeader } from "../_components/page-header";
@@ -11,7 +12,7 @@ import { about, site } from "../_data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Suhayl Hashim Mohammed: a mechanical designer working in CAD, product development, automation and robotics.",
+    "About Suhayl Hashim Mohammed, a mechanical design engineer in Ethiopia working in CAD, product development, simulation, automation and robotics.",
 };
 
 export default function AboutPage() {
@@ -46,6 +47,9 @@ export default function AboutPage() {
               {p}
             </p>
           ))}
+          <ArrowLink href="/leadership" className="mt-8">
+            Leadership and community work
+          </ArrowLink>
         </Reveal>
 
         <Reveal delay={100}>
@@ -55,7 +59,7 @@ export default function AboutPage() {
               alt={`Portrait of ${site.owner}`}
               placeholder="blur"
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
-              className="aspect-[4/5] h-auto w-full object-cover object-[70%_top]"
+              className="aspect-[4/5] h-auto w-full object-cover object-top"
             />
             <figcaption className="border-t border-line px-6 py-4 text-[12px] text-muted">
               {site.owner} · {site.role}

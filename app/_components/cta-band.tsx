@@ -4,7 +4,8 @@ import { contact } from "../_data/site";
 import { Button } from "./button";
 import { Reveal } from "./reveal";
 
-export function CtaBand() {
+// The one closing call to action on each page.
+export function CtaBand({ note }: { note?: string }) {
   return (
     <section className="mx-auto max-w-[1200px] px-5 pt-24 md:px-10 md:pt-32">
       <Reveal>
@@ -27,6 +28,9 @@ export function CtaBand() {
                 Explore My Projects
               </Button>
             </div>
+            {note && (
+              <p className="mt-6 text-[13px] font-medium text-ink/75">{note}</p>
+            )}
           </div>
           <div className="relative overflow-hidden rounded-[10px] border border-line">
             <Image

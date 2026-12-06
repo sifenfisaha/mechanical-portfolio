@@ -248,7 +248,7 @@ body {
   background-color: var(--accent);
 }
 
-.tile-swap:hover :where(h3, p, span) {
+.tile-swap:hover :where(h3, p, span, a) {
   color: var(--accent-ink);
 }
 
@@ -281,12 +281,9 @@ body {
   );
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  /* Without motion, show one copy of the list, wrapped and centred. */
+/* Without motion, and on phones, show one copy of the list, wrapped and
+   centred. */
+@media (prefers-reduced-motion: reduce), (max-width: 767px) {
   .marquee-track {
     animation: none;
     width: auto;
@@ -305,6 +302,12 @@ body {
 
   .marquee-fade {
     mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
   .card-hover:hover,
