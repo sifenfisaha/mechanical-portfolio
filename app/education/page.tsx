@@ -138,9 +138,9 @@ export default function EducationPage() {
                 </svg>
               </span>
             </summary>
-            <div className="grid gap-10 border-t border-line p-7 sm:px-10 md:grid-cols-2">
+            <div className="gap-14 border-t border-line p-7 sm:px-10 md:columns-2">
               {education.moreGroups.map((group) => (
-                <div key={group.issuer}>
+                <div key={group.issuer} className="mb-10 break-inside-avoid last:mb-0">
                   <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                     {group.issuer}
                   </h3>
