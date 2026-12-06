@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import excavator from "@/public/images/sunex/excavator.webp";
+import roboticArm from "@/public/images/sunex/robotic-arm-exploded.webp";
 import { CapabilityCards } from "../_components/capabilities";
 import { CtaBand } from "../_components/cta-band";
 import { PageHeader } from "../_components/page-header";
@@ -96,8 +96,8 @@ export default function ExpertisePage() {
         <Reveal>
           <div className="overflow-hidden rounded-[12px] border border-line bg-panel">
             <Image
-              src={excavator}
-              alt="SUNEX LAB hydraulic excavator with boom, arm, bucket and tracked undercarriage"
+              src={roboticArm}
+              alt="Exploded view of a robotic arm joint showing its gears, servo motors, bearings and fasteners"
               placeholder="blur"
               preload
               sizes="(min-width: 1200px) 1120px, 100vw"

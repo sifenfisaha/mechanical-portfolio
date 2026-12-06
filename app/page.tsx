@@ -1,3 +1,4 @@
+import sunexStudio from "@/public/images/sunex/sunex-lab-studio.webp";
 import type { Metadata } from "next";
 import { Capabilities } from "./_components/capabilities";
 import { CtaBand } from "./_components/cta-band";
@@ -22,7 +23,13 @@ export default function Home() {
       <Capabilities />
       <Work />
       <Vision />
-      <CtaBand note={site.availability} />
+      <CtaBand
+        note={site.availability}
+        image={{
+          src: sunexStudio,
+          alt: "SUNEX LAB studio desk with a CAD model on screen and airliner, excavator and robotic arm models",
+        }}
+      />
     </>
   );
 }

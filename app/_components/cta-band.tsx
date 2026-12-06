@@ -1,11 +1,17 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import roboticJoint from "@/public/images/sunex/robotic-joint-exploded.webp";
 import { contact } from "../_data/site";
 import { Button } from "./button";
 import { Reveal } from "./reveal";
 
 // The one closing call to action on each page.
-export function CtaBand({ note }: { note?: string }) {
+export function CtaBand({
+  note,
+  image = { src: roboticJoint, alt: "" },
+}: {
+  note?: string;
+  image?: { src: StaticImageData; alt: string };
+}) {
   return (
     <section className="mx-auto max-w-[1200px] px-5 pt-24 md:px-10 md:pt-32">
       <Reveal>
@@ -34,8 +40,8 @@ export function CtaBand({ note }: { note?: string }) {
           </div>
           <div className="relative overflow-hidden rounded-[10px] border border-line">
             <Image
-              src={roboticJoint}
-              alt=""
+              src={image.src}
+              alt={image.alt}
               placeholder="blur"
               sizes="(min-width: 1200px) 420px, (min-width: 768px) 38vw, 100vw"
               className="aspect-[16/10] h-auto w-full object-cover"
