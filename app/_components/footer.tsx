@@ -71,24 +71,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+        <div className="mt-16 grid items-center gap-4 border-t border-line pt-6 md:grid-cols-[1fr_auto_1fr]">
           <p className="text-[12px] text-muted">
             © {year} {site.brand}. All Rights Reserved.
           </p>
-          <SocialLinks />
+          <p className="text-[11px] text-muted md:text-center">
+            Made with passion by{" "}
+            <a
+              href="https://nezira.work"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-ink/80 underline decoration-line underline-offset-2 transition-colors hover:text-accent-text hover:decoration-accent"
+            >
+              nezira.work
+            </a>
+          </p>
+          <div className="md:justify-self-end">
+            <SocialLinks />
+          </div>
         </div>
-
-        <p className="mt-6 text-center text-[12px] text-muted md:text-left">
-          Made with passion by{" "}
-          <a
-            href="https://nezira.work"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent-text hover:decoration-accent"
-          >
-            nezira.work
-          </a>
-        </p>
 
       </div>
     </footer>
